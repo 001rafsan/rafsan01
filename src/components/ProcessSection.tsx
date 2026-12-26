@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+﻿import React, { useEffect, useRef, useState } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { SiteContent } from '../data/content'
@@ -34,22 +34,22 @@ const STEP_BULLETS: string[][] = [
 
 const STEP_IMAGES: { src: string; alt: string; label: string }[] = [
   {
-    src: '/assets/showcase/watch24bd.jpg',
+    src: './assets/showcase/watch24bd.jpg',
     alt: 'Full Stack Development expertise',
     label: '01 · Full Stack',
   },
   {
-    src: '/assets/showcase/ismailai.jpg',
+    src: './assets/showcase/ismailai.jpg',
     alt: 'Core Skills expertise',
     label: '02 · Core Skills',
   },
   {
-    src: '/assets/hero/hero-04.jpg',
+    src: './assets/hero/hero-04.jpg',
     alt: 'Systems and Features expertise',
     label: '03 · Systems & NFC',
   },
   {
-    src: '/assets/hero/hero-02.jpg',
+    src: './assets/hero/hero-02.jpg',
     alt: 'App Development expertise',
     label: '04 · App Development',
   },

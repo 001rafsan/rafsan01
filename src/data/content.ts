@@ -1,4 +1,4 @@
-export type Locale = 'en' | 'fr'
+﻿export type Locale = 'en' | 'fr'
 
 export interface ProjectItem {
   slug: string
@@ -240,9 +240,9 @@ export const CONTENT: Record<Locale, SiteContent> = {
           year: '2026',
           category: 'Website · UI · Backend',
           thumbs: [
-            '/assets/showcase/watch24bd.jpg',
-            '/assets/showcase/appiex.jpg',
-            '/assets/showcase/mamunwifi.jpg',
+            './assets/showcase/watch24bd.jpg',
+            './assets/showcase/appiex.jpg',
+            './assets/showcase/mamunwifi.jpg',
           ],
           summary:
             'A high-converting website and brand system tailored for modern clinics, SaaS teams, and full-stack web products.',
@@ -264,9 +264,9 @@ export const CONTENT: Record<Locale, SiteContent> = {
           year: '2026',
           category: 'Gaming · Web · Mobile UI',
           thumbs: [
-            '/assets/showcase/games/ludo.jpg',
-            '/assets/showcase/games/taash.jpg',
-            '/assets/showcase/games/chess.jpg',
+            './assets/showcase/games/ludo.jpg',
+            './assets/showcase/games/taash.jpg',
+            './assets/showcase/games/chess.jpg',
           ],
           summary:
             'End-to-end UX, web portal, mobile companion UI, and visual design system crafted for modern gaming experiences.',
@@ -288,9 +288,9 @@ export const CONTENT: Record<Locale, SiteContent> = {
           year: '2025',
           category: 'Open Source · Frontend · GitHub',
           thumbs: [
-            '/assets/showcase/ismailai.jpg',
-            '/assets/hero/hero-02.jpg',
-            '/assets/hero/hero-04.jpg',
+            './assets/showcase/ismailai.jpg',
+            './assets/hero/hero-02.jpg',
+            './assets/hero/hero-04.jpg',
           ],
           summary:
             'Curated collection of reusable React components, Tailwind patterns, motion snippets, and developer skills.',
@@ -312,9 +312,9 @@ export const CONTENT: Record<Locale, SiteContent> = {
           year: '2025',
           category: 'UI Features · Motion · WebGL',
           thumbs: [
-            '/assets/hero/hero-03.jpg',
-            '/assets/showcase/timedune.jpg',
-            '/assets/hero/hero-09.jpg',
+            './assets/hero/hero-03.jpg',
+            './assets/showcase/timedune.jpg',
+            './assets/hero/hero-09.jpg',
           ],
           summary:
             'Signature interactive features including smooth scroll choreography, WebGL carousels, physics cursors, and dark-mode UI kits.',
@@ -346,7 +346,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
           subtitle: 'Product discovery',
           description: 'We turn your idea into a clear plan before anything is built.',
           tags: ['Research', 'Roadmap', 'MVP'],
-          preview: '/assets/services/idea.webp',
+          preview: './assets/services/idea.webp',
           deliverables: ['Market & competitor audit', 'Feature prioritization', 'MVP scope & timeline'],
         },
         {
@@ -356,7 +356,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
           subtitle: 'User experience',
           description: 'We understand your users so your product feels easy from the first click.',
           tags: ['User flows', 'Wireframes', 'Prototype'],
-          preview: '/assets/services/ux.webp',
+          preview: './assets/services/ux.webp',
           deliverables: ['Information architecture', 'User journey mapping', 'Interactive wireframes'],
         },
         {
@@ -367,7 +367,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
           description:
             'A modern interface with a clear identity, so your product looks professional and builds trust from day one.',
           tags: ['UI design', 'Brand identity', 'Design system'],
-          preview: '/assets/services/ui.webp',
+          preview: './assets/services/ui.webp',
           deliverables: ['Logo & visual direction', 'Responsive high-fidelity UI', 'Reusable Figma design system'],
         },
         {
@@ -378,7 +378,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
           description: 'We build your product, fast, reliable and ready to grow.',
           tags: ['Frontend', 'Backend', 'API', 'CMS'],
           highlightTag: 'AI chatbot included',
-          preview: '/assets/services/dev.webp',
+          preview: './assets/services/dev.webp',
           deliverables: ['Next.js / React / Webflow build', 'Backend & database APIs', '24/7 AI assistant integration'],
         },
         {
@@ -388,7 +388,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
           subtitle: 'Fast & protected',
           description: 'Your website loads fast and stays protected.',
           tags: ['SSL', 'Backups', 'Performance'],
-          preview: '/assets/services/security.webp',
+          preview: './assets/services/security.webp',
           deliverables: ['SSL & hardened headers', 'Automated daily backups', 'CDN & image optimization'],
         },
         {
@@ -398,7 +398,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
           subtitle: 'Hosting · Maintenance · Support',
           description: 'We launch your product and take care of it after.',
           tags: ['Hosting', 'Updates', 'Support'],
-          preview: '/assets/services/launch.webp',
+          preview: './assets/services/launch.webp',
           deliverables: ['Zero-downtime deployment', 'Ongoing security updates', 'Priority direct support'],
         },
       ],
@@ -456,7 +456,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
           role: 'WATCH24BD · WWW.WATCH24BD.COM',
           quote:
             "Rafsan built the entire Watch24BD storefront and mobile admin workflow from the ground up. Fast loading, clean brand filtering, and effortless order management on every device.",
-          avatar: '/assets/brands/watch24bd.png',
+          avatar: './assets/brands/watch24bd.png',
           projectSlug: 'watch24bd-web',
         },
       ],
@@ -655,9 +655,9 @@ export const CONTENT: Record<Locale, SiteContent> = {
           year: '2023',
           category: 'Site web · Marque · SEO',
           thumbs: [
-            '/assets/showcase/watch24bd.jpg',
-            '/assets/showcase/appiex.jpg',
-            '/assets/showcase/mamunwifi.jpg',
+            './assets/showcase/watch24bd.jpg',
+            './assets/showcase/appiex.jpg',
+            './assets/showcase/mamunwifi.jpg',
           ],
           summary:
             'Un site web à forte conversion et un système de marque pensés pour une agence digitale dédiée aux cliniques médicales.',
@@ -679,9 +679,9 @@ export const CONTENT: Record<Locale, SiteContent> = {
           year: '2026',
           category: 'SaaS · App Mobile · Marque',
           thumbs: [
-            '/assets/showcase/games/ludo.jpg',
-            '/assets/showcase/games/taash.jpg',
-            '/assets/showcase/games/chess.jpg',
+            './assets/showcase/games/ludo.jpg',
+            './assets/showcase/games/taash.jpg',
+            './assets/showcase/games/chess.jpg',
           ],
           summary:
             'UX, tableau de bord web, application mobile et identité de marque pour un SaaS de facturation moderne.',
@@ -703,9 +703,9 @@ export const CONTENT: Record<Locale, SiteContent> = {
           year: '2025',
           category: 'App Mobile · HealthTech',
           thumbs: [
-            '/assets/showcase/ismailai.jpg',
-            '/assets/hero/hero-02.jpg',
-            '/assets/hero/hero-04.jpg',
+            './assets/showcase/ismailai.jpg',
+            './assets/hero/hero-02.jpg',
+            './assets/hero/hero-04.jpg',
           ],
           summary:
             'Une application mobile connectant les urgences hospitalières aux donneurs compatibles à proximité.',
@@ -727,9 +727,9 @@ export const CONTENT: Record<Locale, SiteContent> = {
           year: '2024',
           category: 'AI SaaS · Web App',
           thumbs: [
-            '/assets/hero/hero-03.jpg',
-            '/assets/showcase/timedune.jpg',
-            '/assets/hero/hero-09.jpg',
+            './assets/hero/hero-03.jpg',
+            './assets/showcase/timedune.jpg',
+            './assets/hero/hero-09.jpg',
           ],
           summary:
             'Design produit et landing page futuriste pour un espace de développement frontend assisté par IA.',
@@ -761,7 +761,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
           subtitle: 'Découverte produit',
           description: 'Nous transformons votre idée en un plan clair avant de construire.',
           tags: ['Recherche', 'Roadmap', 'MVP'],
-          preview: '/assets/services/idea.webp',
+          preview: './assets/services/idea.webp',
           deliverables: ['Audit marché', 'Priorisation MVP', 'Roadmap claire'],
         },
         {
@@ -771,7 +771,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
           subtitle: 'Expérience utilisateur',
           description: 'Nous comprenons vos utilisateurs pour rendre votre produit évident dès le premier clic.',
           tags: ['Parcours', 'Wireframes', 'Prototype'],
-          preview: '/assets/services/ux.webp',
+          preview: './assets/services/ux.webp',
           deliverables: ['Architecture', 'Wireframes', 'Prototype cliquable'],
         },
         {
@@ -782,7 +782,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
           description:
             'Une interface moderne et une identité claire pour inspirer confiance dès le premier jour.',
           tags: ['Design UI', 'Identité', 'Design system'],
-          preview: '/assets/services/ui.webp',
+          preview: './assets/services/ui.webp',
           deliverables: ['Direction visuelle', 'UI responsive', 'Système Figma'],
         },
         {
@@ -793,7 +793,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
           description: 'Nous développons votre produit, rapide, fiable et prêt à évoluer.',
           tags: ['Frontend', 'Backend', 'API', 'CMS'],
           highlightTag: 'Chatbot IA inclus',
-          preview: '/assets/services/dev.webp',
+          preview: './assets/services/dev.webp',
           deliverables: ['React / Next.js / Webflow', 'API & base de données', 'Chatbot IA 24/7'],
         },
         {
@@ -803,7 +803,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
           subtitle: 'Rapide & protégé',
           description: 'Votre site charge vite et reste protégé.',
           tags: ['SSL', 'Sauvegardes', 'Performance'],
-          preview: '/assets/services/security.webp',
+          preview: './assets/services/security.webp',
           deliverables: ['Certificat SSL', 'Backups quotidiens', 'Optimisation CDN'],
         },
         {
@@ -813,7 +813,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
           subtitle: 'Hébergement · Maintenance · Support',
           description: 'Nous lançons votre produit et nous en prenons soin ensuite.',
           tags: ['Hébergement', 'Mises à jour', 'Support'],
-          preview: '/assets/services/launch.webp',
+          preview: './assets/services/launch.webp',
           deliverables: ['Déploiement fluide', 'Mises à jour', 'Support direct'],
         },
       ],
@@ -871,7 +871,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
           role: 'WATCH24BD · WWW.WATCH24BD.COM',
           quote:
             "Rafsan built the entire Watch24BD storefront and mobile admin workflow from the ground up. Fast loading, clean brand filtering, and effortless order management on every device.",
-          avatar: '/assets/brands/watch24bd.png',
+          avatar: './assets/brands/watch24bd.png',
           projectSlug: 'watch24bd-web',
         },
         {
@@ -880,7 +880,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
           role: 'FONDATEURS WEBLIX · WEBLIX AGENCY',
           quote:
             "Processus clair, livraison rapide et un design qui parle aux cliniques. Rafsan a transformé notre idée en un site que nous sommes fiers d'envoyer à chaque client.",
-          avatar: '/assets/testimonials/weblix.webp',
+          avatar: './assets/testimonials/weblix.webp',
           projectSlug: 'weblix',
         },
         {
@@ -889,7 +889,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
           role: 'AZIZ HAJOUJ · FONDATEUR, FOLIOFA',
           quote:
             "Un partenaire qui pense comme un product owner. Rafsan a façonné l'UX, l'interface et la marque de Foliofa, sur web et mobile, avec une qualité inattendue.",
-          avatar: '/assets/testimonials/aziz.webp',
+          avatar: './assets/testimonials/aziz.webp',
           projectSlug: 'foliofa',
         },
         {
@@ -898,7 +898,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
           role: 'YASSINE JANAH · AVOCAT, BARREAU D’AGADIR',
           quote:
             "Professionnel du début à la fin. Rafsan a écouté attentivement, livré à temps et créé un site web que je suis fier de partager avec mes clients.",
-          avatar: '/assets/testimonials/yassine.webp',
+          avatar: './assets/testimonials/yassine.webp',
         },
       ],
     },
@@ -1061,44 +1061,44 @@ export const CONTENT: Record<Locale, SiteContent> = {
 }
 
 export const HERO_CARDS = [
-  '/assets/hero/hero-01.jpg',
-  '/assets/hero/hero-02.jpg',
-  '/assets/hero/hero-03.jpg',
-  '/assets/hero/hero-04.jpg',
-  '/assets/hero/hero-05.jpg',
-  '/assets/hero/hero-06.jpg',
-  '/assets/hero/hero-07.jpg',
-  '/assets/hero/hero-08.jpg',
-  '/assets/hero/hero-09.jpg',
-  '/assets/hero/hero-10.jpg',
+  './assets/hero/hero-01.jpg',
+  './assets/hero/hero-02.jpg',
+  './assets/hero/hero-03.jpg',
+  './assets/hero/hero-04.jpg',
+  './assets/hero/hero-05.jpg',
+  './assets/hero/hero-06.jpg',
+  './assets/hero/hero-07.jpg',
+  './assets/hero/hero-08.jpg',
+  './assets/hero/hero-09.jpg',
+  './assets/hero/hero-10.jpg',
 ]
 
 export const CLIENT_LOGOS = [
-  { name: 'Watch24BD', src: '/assets/brands/watch24bd.png' },
-  { name: 'Rafsan Studio', src: '/assets/brands/r-arrow.png' },
-  { name: 'TimeDune', src: '/assets/brands/timedune.png' },
-  { name: 'Watchshop BD', src: '/assets/brands/watchshopbd.png' },
-  { name: 'Rafsan Dev', src: '/assets/brands/r-keyboard.png' },
-  { name: 'Mamun Wifi', src: '/assets/brands/mamun-wifi.png' },
-  { name: 'Mohammadiya Pharmacy', src: '/assets/brands/mohammadiya.png' },
-  { name: 'Rafsan Design', src: '/assets/brands/r-paint.png' },
-  { name: 'Partner', src: '/assets/brands/brand-a.png' },
-  { name: 'Watch24BD', src: '/assets/brands/watch24bd.png' },
-  { name: 'Runo City', src: '/assets/brands/r-uno.png' },
-  { name: 'TimeDune', src: '/assets/brands/timedune.png' },
+  { name: 'Watch24BD', src: './assets/brands/watch24bd.png' },
+  { name: 'Rafsan Studio', src: './assets/brands/r-arrow.png' },
+  { name: 'TimeDune', src: './assets/brands/timedune.png' },
+  { name: 'Watchshop BD', src: './assets/brands/watchshopbd.png' },
+  { name: 'Rafsan Dev', src: './assets/brands/r-keyboard.png' },
+  { name: 'Mamun Wifi', src: './assets/brands/mamun-wifi.png' },
+  { name: 'Mohammadiya Pharmacy', src: './assets/brands/mohammadiya.png' },
+  { name: 'Rafsan Design', src: './assets/brands/r-paint.png' },
+  { name: 'Partner', src: './assets/brands/brand-a.png' },
+  { name: 'Watch24BD', src: './assets/brands/watch24bd.png' },
+  { name: 'Runo City', src: './assets/brands/r-uno.png' },
+  { name: 'TimeDune', src: './assets/brands/timedune.png' },
 ]
 
 export const CTA_TAG_LOGOS = [
-  '/assets/clients/tag-1.webp',
-  '/assets/clients/tag-2.webp',
-  '/assets/clients/tag-4.webp',
-  '/assets/clients/tag-8.webp',
+  './assets/clients/tag-1.webp',
+  './assets/clients/tag-2.webp',
+  './assets/clients/tag-4.webp',
+  './assets/clients/tag-8.webp',
 ]
 
 export const CTA_STRIP_IMAGES = [
-  '/assets/cta/wall-01.jpg',
-  '/assets/cta/wall-02.jpg',
-  '/assets/cta/wall-03.jpg',
-  '/assets/cta/wall-04.jpg',
-  '/assets/cta/wall-05.jpg',
+  './assets/cta/wall-01.jpg',
+  './assets/cta/wall-02.jpg',
+  './assets/cta/wall-03.jpg',
+  './assets/cta/wall-04.jpg',
+  './assets/cta/wall-05.jpg',
 ]

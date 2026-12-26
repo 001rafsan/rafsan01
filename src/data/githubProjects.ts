@@ -1,4 +1,4 @@
-import { ExtendedProject } from './projects'
+﻿import { ExtendedProject } from './projects'
 
 export type GithubCategory = 'mobile' | 'game' | 'website' | 'skills' | 'features'
 
@@ -9,9 +9,9 @@ export interface GithubShowcaseProject extends ExtendedProject {
   accentColor: string
 }
 
-const s = (n: string) => `/assets/cta/strip-${n}.webp`
-const h = (n: string) => `/assets/hero/card-${n}.webp`
-const w = (n: string) => `/assets/work/${n}.webp`
+const s = (n: string) => `./assets/cta/strip-${n}.webp`
+const h = (n: string) => `./assets/hero/card-${n}.webp`
+const w = (n: string) => `./assets/work/${n}.webp`
 
 /**
  * Real projects pulled from github.com/001rafsan.
@@ -28,7 +28,7 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
     subtitle: 'Mobile app · Order & inventory control',
     year: '2026',
     category: 'Mobile App · Admin Panel · E-commerce',
-    thumbs: ['/assets/showcase/watch24bd.jpg', '/assets/showcase/timedune.jpg', '/assets/showcase/watch24bd.jpg'],
+    thumbs: ['./assets/showcase/watch24bd.jpg', './assets/showcase/timedune.jpg', './assets/showcase/watch24bd.jpg'],
     summary:
       'Mobile-first admin panel for Watch24BD to manage orders, stock, courier updates, customer messages, and daily sales analytics on the go.',
     deliverables: ['Mobile Admin UI', 'Order Pipeline', 'Inventory Control', 'Sales Analytics'],
@@ -96,7 +96,7 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
     subtitle: 'Full-stack luxury watch e-commerce storefront',
     year: '2026',
     category: 'Website · E-commerce · Full Stack',
-    thumbs: ['/assets/showcase/watch24bd.jpg', '/assets/showcase/timedune.jpg', '/assets/showcase/watch24bd.jpg'],
+    thumbs: ['./assets/showcase/watch24bd.jpg', './assets/showcase/timedune.jpg', './assets/showcase/watch24bd.jpg'],
     summary:
       'Complete production e-commerce storefront for Watch24BD (www.watch24bd.com) built for fast mobile shopping, instant brand/category filtering, permanent CDN media delivery, and streamlined order checkout.',
     deliverables: ['E-commerce Storefront', 'Brand Filtering UX', 'Mobile-First Checkout', 'jsDelivr Media CDN'],
@@ -118,7 +118,7 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
     subtitle: 'ISP website & high-speed package portal',
     year: '2026',
     category: 'Website · TypeScript · ISP',
-    thumbs: ['/assets/showcase/mamunwifi.jpg', '/assets/showcase/appiex.jpg', '/assets/showcase/mamunwifi.jpg'],
+    thumbs: ['./assets/showcase/mamunwifi.jpg', './assets/showcase/appiex.jpg', './assets/showcase/mamunwifi.jpg'],
     summary:
       'Modern ISP website for Mamun Wifi featuring bold liquid preloader animation, fiber packages, coverage info, and instant customer onboarding.',
     deliverables: ['Brand Web Design', 'Package Plans UI', 'Custom Preloader', 'Responsive Build'],
@@ -140,7 +140,7 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
     subtitle: 'Minimal luxury watch storefront',
     year: '2026',
     category: 'Website · E-commerce · UI',
-    thumbs: ['/assets/showcase/timedune.jpg', '/assets/showcase/watch24bd.jpg', '/assets/showcase/timedune.jpg'],
+    thumbs: ['./assets/showcase/timedune.jpg', './assets/showcase/watch24bd.jpg', './assets/showcase/timedune.jpg'],
     summary:
       'Editorial timepiece storefront showcasing curated watches with smooth product browsing and minimalist visual direction.',
     deliverables: ['Storefront UI', 'Product Showcase', 'Responsive Layout', 'Brand Direction'],
@@ -162,7 +162,7 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
     subtitle: 'High-velocity web architectures studio',
     year: '2026',
     category: 'Website · Studio · Glass UI',
-    thumbs: ['/assets/showcase/appiex.jpg', '/assets/showcase/ismailai.jpg', '/assets/showcase/appiex.jpg'],
+    thumbs: ['./assets/showcase/appiex.jpg', './assets/showcase/ismailai.jpg', './assets/showcase/appiex.jpg'],
     summary:
       'Official web studio experience featuring frosted capsule navigation, electric accents, and high-velocity conversion layouts.',
     deliverables: ['Landing Architecture', 'Glass Nav UI', 'Motion System', 'Live Deploy'],
@@ -184,7 +184,7 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
     subtitle: 'Voice control & multi-agent admin panel',
     year: '2026',
     category: 'Website · Dashboard · Svelte',
-    thumbs: ['/assets/showcase/ismailai.jpg', '/assets/showcase/appiex.jpg', '/assets/showcase/ismailai.jpg'],
+    thumbs: ['./assets/showcase/ismailai.jpg', './assets/showcase/appiex.jpg', './assets/showcase/ismailai.jpg'],
     summary:
       'Voice control dashboard and multi-agent admin panel built in Svelte for orchestrating automated workflows cleanly.',
     deliverables: ['Admin Dashboard', 'Voice Control UI', 'Multi-Agent View', 'Svelte App'],
@@ -323,7 +323,7 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
     subtitle: '25+ web games hub in one site',
     year: '2026',
     category: 'Game · Arcade Hub · Web',
-    thumbs: ['/assets/showcase/games/monopoly.jpg', '/assets/showcase/games/ludo.jpg', '/assets/showcase/games/taash.jpg'],
+    thumbs: ['./assets/showcase/games/monopoly.jpg', './assets/showcase/games/ludo.jpg', './assets/showcase/games/taash.jpg'],
     summary: 'Central arcade portal uniting the entire RUNO multiplayer board, card, sports, and strategy web game collection.',
     deliverables: ['Game Portal', '25+ Web Games', 'Online Rooms', 'Responsive Controls'],
     metrics: [
@@ -344,7 +344,7 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
     subtitle: '3D UNO & No Mercy with Three.js + Firebase',
     year: '2026',
     category: 'Game · 3D · Three.js',
-    thumbs: ['/assets/showcase/games/taash.jpg', '/assets/showcase/games/ludo.jpg', '/assets/showcase/games/cricket.jpg'],
+    thumbs: ['./assets/showcase/games/taash.jpg', './assets/showcase/games/ludo.jpg', './assets/showcase/games/cricket.jpg'],
     summary: '3D card game with Three.js, Firebase Auth + Cloud Firestore, multiplayer rooms, and Wild +4 Challenge mechanics.',
     deliverables: ['Three.js 3D Table', 'Firebase Realtime', 'Wild +4 Rules', 'Card Animations'],
     metrics: [
@@ -364,7 +364,7 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
     subtitle: '3D pen-flick duel game (Rapier physics)',
     year: '2026',
     category: 'Game · 3D Physics · Android',
-    thumbs: ['/assets/showcase/games/pool-alt.jpg', '/assets/showcase/games/pool.jpg', '/assets/showcase/games/block.jpg'],
+    thumbs: ['./assets/showcase/games/pool-alt.jpg', './assets/showcase/games/pool.jpg', './assets/showcase/games/block.jpg'],
     summary: 'Original 3D pen-flick duel game built with Three.js + Rapier physics engine and packaged with an Android build.',
     deliverables: ['Rapier Physics', 'Three.js 3D', 'Duel Gameplay', 'Android Build'],
     metrics: [
@@ -384,7 +384,7 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
     subtitle: '3D chess online with friends',
     year: '2026',
     category: 'Game · 3D Board · Online',
-    thumbs: ['/assets/showcase/games/chess.jpg', '/assets/showcase/games/chess-alt.jpg', '/assets/showcase/games/monopoly.jpg'],
+    thumbs: ['./assets/showcase/games/chess.jpg', './assets/showcase/games/chess-alt.jpg', './assets/showcase/games/monopoly.jpg'],
     summary: 'Interactive 3D chess game built for browser play with friends in online rooms.',
     deliverables: ['3D Board', 'Chess Logic', 'Online Rooms'],
     metrics: [
@@ -405,7 +405,7 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
     subtitle: '3D Ludo online with friends',
     year: '2026',
     category: 'Game · 3D Board · Online',
-    thumbs: ['/assets/showcase/games/ludo.jpg', '/assets/showcase/games/monopoly.jpg', '/assets/showcase/games/block.jpg'],
+    thumbs: ['./assets/showcase/games/ludo.jpg', './assets/showcase/games/monopoly.jpg', './assets/showcase/games/block.jpg'],
     summary: '3D Ludo multiplayer board game playable right in the browser with friends.',
     deliverables: ['3D Dice & Board', 'Online Rooms', 'Touch Controls'],
     metrics: [
@@ -426,7 +426,7 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
     subtitle: '3D Call Bridge card game online',
     year: '2026',
     category: 'Game · 3D Cards · Online',
-    thumbs: ['/assets/showcase/games/taash.jpg', '/assets/showcase/games/chess.jpg', '/assets/showcase/games/pool.jpg'],
+    thumbs: ['./assets/showcase/games/taash.jpg', './assets/showcase/games/chess.jpg', './assets/showcase/games/pool.jpg'],
     summary: 'Classic South Asian Call Bridge card game rendered in 3D with online friend rooms.',
     deliverables: ['3D Card Table', 'Bidding Logic', 'Online Play'],
     metrics: [
@@ -467,7 +467,7 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
     ['runo-pool', 'RUNO Pool', 'Eight-ball pool for 2 players or 2 pairs', 'https://001rafsan.github.io/runo-pool/', '#14532d'],
     ['runo-unocricket', 'RUNO Cricket Cards', 'Color-or-number cricket card game', 'https://001rafsan.github.io/runo-unocricket/', '#2563eb'],
   ] as const).map(([slug, title, subtitle, liveUrl, accentColor], idx): GithubShowcaseProject => {
-    const gm = '/assets/showcase/games'
+    const gm = './assets/showcase/games'
     const bySlug: Record<string, [string, string, string]> = {
       'runo-city': [`${gm}/monopoly.jpg`, `${gm}/ludo.jpg`, `${gm}/block.jpg`],
       'runo-chura': [`${gm}/block.jpg`, `${gm}/monopoly.jpg`, `${gm}/ludo.jpg`],

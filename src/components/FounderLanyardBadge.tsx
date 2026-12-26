@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+﻿import React, { useState } from 'react'
 
 interface FounderLanyardBadgeProps {
   showCaption?: boolean
@@ -36,7 +36,7 @@ export const FounderLanyardBadge: React.FC<FounderLanyardBadgeProps> = () => {
           className="relative w-[276px] sm:w-[308px] aspect-square rounded-[26px] overflow-hidden shadow-[0_30px_60px_-20px_rgba(91,33,182,0.52)] border border-[#c084fc]/35 bg-[#4c1d95]"
         >
           <img
-            src="/assets/founder/rafsan-portrait.jpg"
+            src="./assets/founder/rafsan-portrait.jpg"
             alt="Rafsan"
             className="w-full h-full object-cover"
             draggable={false}

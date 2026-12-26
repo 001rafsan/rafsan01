@@ -1,4 +1,4 @@
-import { ProjectItem } from './content'
+﻿import { ProjectItem } from './content'
 import { GITHUB_PROJECTS } from './githubProjects'
 
 /**
@@ -23,9 +23,9 @@ interface MediaEntry {
   gallery: string[]
 }
 
-const w = (n: string) => `/assets/work/${n}.webp`
-const s = (n: string) => `/assets/cta/strip-${n}.webp`
-const h = (n: string) => `/assets/hero/card-${n}.webp`
+const w = (n: string) => `./assets/work/${n}.webp`
+const s = (n: string) => `./assets/cta/strip-${n}.webp`
+const h = (n: string) => `./assets/hero/card-${n}.webp`
 
 const MEDIA: Record<string, MediaEntry> = {
   weblix: { color: '#0d8078', deep: '#04403c', gallery: [s('01'), w('weblix-2'), w('weblix-1'), w('weblix-3')] },
@@ -60,7 +60,7 @@ export const getProjectMedia = (p: ProjectItem): ProjectMedia => {
   return {
     ...m,
     cover: m.gallery[0],
-    video: `/assets/projects/${p.slug}.mp4`,
+    video: `./assets/projects/${p.slug}.mp4`,
     link: gh?.liveUrl || gh?.repoUrl || LINKS[p.slug] || FALLBACK_LINK,
   }
 }
@@ -76,7 +76,7 @@ export const CLIENT_PROJECTS: ExtendedProject[] = [
     subtitle: 'Digital agency for medical',
     year: '2023',
     category: 'Website · Brand · SEO',
-    thumbs: ['/assets/work/weblix-1.webp', '/assets/work/weblix-2.webp', '/assets/work/weblix-3.webp'],
+    thumbs: ['./assets/work/weblix-1.webp', './assets/work/weblix-2.webp', './assets/work/weblix-3.webp'],
     summary: 'A high-converting website and brand system tailored for a specialized digital agency serving medical clinics and doctors.',
     deliverables: ['Brand Identity', 'UX Architecture', 'UI Design', 'Web Development', 'Technical SEO'],
     metrics: [
@@ -93,7 +93,7 @@ export const CLIENT_PROJECTS: ExtendedProject[] = [
     subtitle: 'Invoicing SaaS & mobile app',
     year: '2026',
     category: 'SaaS · Mobile App · Brand',
-    thumbs: ['/assets/work/foliofa-1.webp', '/assets/work/foliofa-2.webp', '/assets/work/foliofa-3.webp'],
+    thumbs: ['./assets/work/foliofa-1.webp', './assets/work/foliofa-2.webp', './assets/work/foliofa-3.webp'],
     summary: 'End-to-end UX, web dashboard, iOS/Android mobile app, and visual identity for a modern invoicing SaaS.',
     deliverables: ['Product Strategy', 'Web SaaS UX/UI', 'Mobile App UI', 'Design System', 'Brand Identity'],
     metrics: [
@@ -110,7 +110,7 @@ export const CLIENT_PROJECTS: ExtendedProject[] = [
     subtitle: 'Law firm · Agadir',
     year: '2026',
     category: 'Website · Editorial · SEO',
-    thumbs: ['/assets/cta/strip-05.webp', '/assets/cta/strip-06.webp', '/assets/hero/card-03.webp'],
+    thumbs: ['./assets/cta/strip-05.webp', './assets/cta/strip-06.webp', './assets/hero/card-03.webp'],
     summary: 'A refined editorial digital presence and consultation booking website for a respected law practice.',
     deliverables: ['Brand Direction', 'UX & Content Structure', 'Responsive Website', 'Local SEO'],
     metrics: [
@@ -127,7 +127,7 @@ export const CLIENT_PROJECTS: ExtendedProject[] = [
     subtitle: 'Dental clinic',
     year: '2023',
     category: 'Healthcare · Website · Booking',
-    thumbs: ['/assets/hero/card-10.webp', '/assets/work/weblix-1.webp', '/assets/work/weblix-3.webp'],
+    thumbs: ['./assets/hero/card-10.webp', './assets/work/weblix-1.webp', './assets/work/weblix-3.webp'],
     summary: 'Modern patient-friendly clinic website with treatment guides and instant online appointment booking.',
     deliverables: ['UX Research', 'UI Design', 'Development', 'SEO'],
     metrics: [
@@ -144,7 +144,7 @@ export const CLIENT_PROJECTS: ExtendedProject[] = [
     subtitle: 'Desert tours & activities',
     year: '2026',
     category: 'Tourism · E-commerce · SEO',
-    thumbs: ['/assets/hero/card-11.webp', '/assets/cta/strip-07.webp', '/assets/hero/card-01.webp'],
+    thumbs: ['./assets/hero/card-11.webp', './assets/cta/strip-07.webp', './assets/hero/card-01.webp'],
     summary: 'Immersive tourism booking platform for curated sandboarding, quad, and coastal desert excursions.',
     deliverables: ['Booking UX', 'Visual Identity', 'Web Development', 'Multilingual SEO'],
     metrics: [
@@ -161,7 +161,7 @@ export const CLIENT_PROJECTS: ExtendedProject[] = [
     subtitle: 'Surf stays · Imsouane',
     year: '2026',
     category: 'Hospitality · Website',
-    thumbs: ['/assets/cta/strip-03.webp', '/assets/hero/card-12.webp', '/assets/cta/strip-08.webp'],
+    thumbs: ['./assets/cta/strip-03.webp', './assets/hero/card-12.webp', './assets/cta/strip-08.webp'],
     summary: 'Atmospheric hospitality website and room reservation experience for a boutique coastal surf house.',
     deliverables: ['Art Direction', 'UI Design', 'Booking Flow', 'Performance SEO'],
     metrics: [
@@ -178,7 +178,7 @@ export const CLIENT_PROJECTS: ExtendedProject[] = [
     subtitle: 'Surf camp · Morocco',
     year: '2026',
     category: 'Hospitality · Brand · Web',
-    thumbs: ['/assets/cta/strip-03.webp', '/assets/cta/strip-09.webp', '/assets/hero/card-13.webp'],
+    thumbs: ['./assets/cta/strip-03.webp', './assets/cta/strip-09.webp', './assets/hero/card-13.webp'],
     summary: 'Complete brand refresh and package-booking website for a full-experience surf and yoga camp.',
     deliverables: ['Brand Refresh', 'Package Builder UX', 'UI & Build', 'SEO'],
     metrics: [
@@ -195,7 +195,7 @@ export const CLIENT_PROJECTS: ExtendedProject[] = [
     subtitle: 'Travel · Coming soon',
     year: '2026',
     category: 'Travel Platform · In Progress',
-    thumbs: ['/assets/cta/strip-01.webp', '/assets/cta/strip-02.webp', '/assets/cta/strip-04.webp'],
+    thumbs: ['./assets/cta/strip-01.webp', './assets/cta/strip-02.webp', './assets/cta/strip-04.webp'],
     summary: 'Next-generation curated travel discovery platform currently in private production at Rafsan Studio.',
     deliverables: ['Strategy', 'UX/UI', 'Full-Stack Build'],
     metrics: [],
@@ -212,7 +212,7 @@ export const CONCEPT_PROJECTS: ExtendedProject[] = [
     subtitle: 'AI frontend development SaaS',
     year: '2024',
     category: 'AI SaaS · Concept',
-    thumbs: ['/assets/work/lumio-1.webp', '/assets/work/lumio-2.webp', '/assets/work/lumio-3.webp'],
+    thumbs: ['./assets/work/lumio-1.webp', './assets/work/lumio-2.webp', './assets/work/lumio-3.webp'],
     summary: 'Futuristic product design and landing page exploration for an AI-assisted frontend engineering workspace.',
     deliverables: ['Brand Direction', 'Landing Page UI', 'Workspace UI', 'Design Tokens'],
     metrics: [
@@ -229,7 +229,7 @@ export const CONCEPT_PROJECTS: ExtendedProject[] = [
     subtitle: 'Blood donation app',
     year: '2025',
     category: 'HealthTech · Mobile Concept',
-    thumbs: ['/assets/work/bloodlink-1.webp', '/assets/work/bloodlink-2.webp', '/assets/work/bloodlink-3.webp'],
+    thumbs: ['./assets/work/bloodlink-1.webp', './assets/work/bloodlink-2.webp', './assets/work/bloodlink-3.webp'],
     summary: 'Urgent mobile donor-matching experience connecting hospitals with nearby verified blood donors.',
     deliverables: ['User Research', 'User Flows', 'Mobile UI', 'Interactive Prototype'],
     metrics: [
@@ -246,7 +246,7 @@ export const CONCEPT_PROJECTS: ExtendedProject[] = [
     subtitle: 'Luxury real estate website',
     year: '2025',
     category: 'Real Estate · Web Concept',
-    thumbs: ['/assets/hero/card-11.webp', '/assets/cta/strip-05.webp', '/assets/hero/card-03.webp'],
+    thumbs: ['./assets/hero/card-11.webp', './assets/cta/strip-05.webp', './assets/hero/card-03.webp'],
     summary: 'Minimal architectural web showcase for ultra-prime villas and luxury residences.',
     deliverables: ['Art Direction', 'Editorial Web UI', 'Interactive Filters'],
     metrics: [
@@ -263,7 +263,7 @@ export const CONCEPT_PROJECTS: ExtendedProject[] = [
     subtitle: 'Rap events & ticket booking app',
     year: '2025',
     category: 'Entertainment · Mobile App',
-    thumbs: ['/assets/hero/card-09.webp', '/assets/cta/strip-06.webp', '/assets/work/lumio-2.webp'],
+    thumbs: ['./assets/hero/card-09.webp', './assets/cta/strip-06.webp', './assets/work/lumio-2.webp'],
     summary: 'High-energy dark-mode concert discovery and QR ticket wallet built for hip-hop festivals and live shows.',
     deliverables: ['Mobile UX/UI', 'Ticket Pass UI', 'Design System'],
     metrics: [
@@ -280,7 +280,7 @@ export const CONCEPT_PROJECTS: ExtendedProject[] = [
     subtitle: 'Medical appointment app',
     year: '2025',
     category: 'HealthTech · Mobile App',
-    thumbs: ['/assets/hero/card-01.webp', '/assets/hero/card-10.webp', '/assets/work/weblix-2.webp'],
+    thumbs: ['./assets/hero/card-01.webp', './assets/hero/card-10.webp', './assets/work/weblix-2.webp'],
     summary: 'Clean telemedicine and in-clinic doctor scheduling app designed for effortless family healthcare.',
     deliverables: ['UX Flows', 'Mobile UI', 'Prototype'],
     metrics: [
@@ -297,7 +297,7 @@ export const CONCEPT_PROJECTS: ExtendedProject[] = [
     subtitle: 'Moroccan honey e-commerce',
     year: '2025',
     category: 'E-commerce · Brand Concept',
-    thumbs: ['/assets/cta/strip-08.webp', '/assets/cta/strip-07.webp', '/assets/hero/card-05.webp'],
+    thumbs: ['./assets/cta/strip-08.webp', './assets/cta/strip-07.webp', './assets/hero/card-05.webp'],
     summary: 'Artisanal luxury e-commerce storefront celebrating pure Atlas mountain honey harvests.',
     deliverables: ['Brand Identity', 'E-commerce UI', 'Packaging Direction'],
     metrics: [
@@ -314,7 +314,7 @@ export const CONCEPT_PROJECTS: ExtendedProject[] = [
     subtitle: "Men's fashion website",
     year: '2025',
     category: 'Streetwear · E-commerce',
-    thumbs: ['/assets/hero/card-08.webp', '/assets/cta/strip-04.webp', '/assets/hero/card-04.webp'],
+    thumbs: ['./assets/hero/card-08.webp', './assets/cta/strip-04.webp', './assets/hero/card-04.webp'],
     summary: 'Bold monochrome streetwear lookbook and drop storefront built for limited capsule releases.',
     deliverables: ['Storefront UI', 'Mobile Lookbook', 'Micro-interactions'],
     metrics: [
@@ -331,7 +331,7 @@ export const CONCEPT_PROJECTS: ExtendedProject[] = [
     subtitle: 'Kids learning app',
     year: '2025',
     category: 'EdTech · Mobile App',
-    thumbs: ['/assets/hero/card-13.webp', '/assets/cta/strip-09.webp', '/assets/hero/card-12.webp'],
+    thumbs: ['./assets/hero/card-13.webp', './assets/cta/strip-09.webp', './assets/hero/card-12.webp'],
     summary: 'Playful, joyful early-literacy mobile app teaching letters, sounds, and stories to young children.',
     deliverables: ['Child-Friendly UX', 'Illustrated UI', 'Gamification'],
     metrics: [
@@ -348,7 +348,7 @@ export const CONCEPT_PROJECTS: ExtendedProject[] = [
     subtitle: 'Skincare landing page · unofficial',
     year: '2025',
     category: 'Beauty · Landing Page',
-    thumbs: ['/assets/cta/strip-10.webp', '/assets/hero/card-04.webp', '/assets/cta/strip-02.webp'],
+    thumbs: ['./assets/cta/strip-10.webp', './assets/hero/card-04.webp', './assets/cta/strip-02.webp'],
     summary: 'Luminous hydration-inspired e-commerce landing page redesign exploring tactile beauty storytelling.',
     deliverables: ['Visual Concept', 'Interactive Hero', 'Product Showcase'],
     metrics: [
