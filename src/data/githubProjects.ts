@@ -475,7 +475,7 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
       'runo-sholo': [`${gm}/chess-alt.jpg`, `${gm}/chess.jpg`, `${gm}/ludo.jpg`],
       'runo-cricket': [`${gm}/cricket.jpg`, `${gm}/ludo.jpg`, `${gm}/taash.jpg`],
       'runo-jinn': [`${gm}/monopoly.jpg`, `${gm}/taash.jpg`, `${gm}/chess.jpg`],
-      'runo-racing': [`${gm}/pool-alt.jpg`, `${gm}/ludo.jpg`, `${gm}/monopoly.jpg`],
+      'runo-racing': ['./assets/cta/wall-05.jpg', `${gm}/ludo.jpg`, `${gm}/monopoly.jpg`],
       'runo-dash': [`${gm}/ludo.jpg`, `${gm}/block.jpg`, `${gm}/monopoly.jpg`],
       'runo-block': [`${gm}/block.jpg`, `${gm}/monopoly.jpg`, `${gm}/chess.jpg`],
       'runo-battle': [`${gm}/monopoly.jpg`, `${gm}/pool-alt.jpg`, `${gm}/block.jpg`],
