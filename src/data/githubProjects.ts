@@ -9,13 +9,11 @@ export interface GithubShowcaseProject extends ExtendedProject {
   accentColor: string
 }
 
-const s = (n: string) => `./assets/cta/strip-${n}.webp`
-const h = (n: string) => `./assets/hero/card-${n}.webp`
-const w = (n: string) => `./assets/work/${n}.webp`
 
 /**
  * Real projects pulled from github.com/001rafsan.
- * Placeholder media uses existing local assets; swap thumbs/cover whenever custom screenshots are ready.
+ * Every project has three pictures of its own: public/assets/showcase/games/<slug>.jpg, -2, -3 for the games,
+ * public/assets/showcase/projects/<slug>.jpg, -2, -3 for the rest. The first one is the card's cover.
  */
 export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
   // =========================================================
@@ -28,7 +26,7 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
     subtitle: 'Mobile app · Order & inventory control',
     year: '2026',
     category: 'Mobile App · Admin Panel · E-commerce',
-    thumbs: ['./assets/showcase/watch24bd.jpg', './assets/showcase/timedune.jpg', './assets/showcase/watch24bd.jpg'],
+    thumbs: ['./assets/showcase/projects/watch24bd-admin.jpg', './assets/showcase/projects/watch24bd-admin-2.jpg', './assets/showcase/projects/watch24bd-admin-3.jpg'],
     summary:
       'Mobile-first admin panel for Watch24BD to manage orders, stock, courier updates, customer messages, and daily sales analytics on the go.',
     deliverables: ['Mobile Admin UI', 'Order Pipeline', 'Inventory Control', 'Sales Analytics'],
@@ -50,7 +48,7 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
     subtitle: 'Offline Bangla & English keyboard (Kotlin)',
     year: '2026',
     category: 'Mobile App · Android & iOS · Kotlin',
-    thumbs: [s('09'), h('03'), w('lumio-2')],
+    thumbs: ['./assets/showcase/projects/rboard.jpg', './assets/showcase/projects/rboard-2.jpg', './assets/showcase/projects/rboard-3.jpg'],
     summary:
       'Offline-first Purple Bangla (Avro, Jatiyo, Probhat) & English keyboard for Android & iOS with custom themes and OTA release manifests.',
     deliverables: ['Kotlin Engine', 'Avro / Jatiyo / Probhat', 'Offline Privacy', 'OTA Releases'],
@@ -71,7 +69,7 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
     subtitle: 'Phone-to-phone NFC SoftPOS & MFS',
     year: '2026',
     category: 'Mobile App · NFC · Fintech',
-    thumbs: [s('05'), w('bloodlink-3'), w('bloodlink-1')],
+    thumbs: ['./assets/showcase/projects/rafsanpay-mobile.jpg', './assets/showcase/projects/rafsanpay-mobile-2.jpg', './assets/showcase/projects/rafsanpay-mobile-3.jpg'],
     summary:
       'Zero-hardware phone-to-phone NFC (P2P & B2B) payment and SoftPOS architecture concept tailored for Bangladesh MFS & Telcos.',
     deliverables: ['NFC SoftPOS Flow', 'P2P / B2B UX', 'Security Spec', 'Protocol Design'],
@@ -96,7 +94,7 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
     subtitle: 'Full-stack luxury watch e-commerce storefront',
     year: '2026',
     category: 'Website · E-commerce · Full Stack',
-    thumbs: ['./assets/showcase/watch24bd.jpg', './assets/showcase/timedune.jpg', './assets/showcase/watch24bd.jpg'],
+    thumbs: ['./assets/showcase/watch24bd.jpg', './assets/showcase/projects/watch24bd-web-2.jpg', './assets/showcase/projects/watch24bd-web-3.jpg'],
     summary:
       'Complete production e-commerce storefront for Watch24BD (www.watch24bd.com) built for fast mobile shopping, instant brand/category filtering, permanent CDN media delivery, and streamlined order checkout.',
     deliverables: ['E-commerce Storefront', 'Brand Filtering UX', 'Mobile-First Checkout', 'jsDelivr Media CDN'],
@@ -118,7 +116,7 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
     subtitle: 'ISP website & high-speed package portal',
     year: '2026',
     category: 'Website · TypeScript · ISP',
-    thumbs: ['./assets/showcase/mamunwifi.jpg', './assets/showcase/appiex.jpg', './assets/showcase/mamunwifi.jpg'],
+    thumbs: ['./assets/showcase/mamunwifi.jpg', './assets/showcase/projects/mamunwifi-web-2.jpg', './assets/showcase/projects/mamunwifi-web-3.jpg'],
     summary:
       'Modern ISP website for Mamun Wifi featuring bold liquid preloader animation, fiber packages, coverage info, and instant customer onboarding.',
     deliverables: ['Brand Web Design', 'Package Plans UI', 'Custom Preloader', 'Responsive Build'],
@@ -140,7 +138,7 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
     subtitle: 'Minimal luxury watch storefront',
     year: '2026',
     category: 'Website · E-commerce · UI',
-    thumbs: ['./assets/showcase/timedune.jpg', './assets/showcase/watch24bd.jpg', './assets/showcase/timedune.jpg'],
+    thumbs: ['./assets/showcase/timedune.jpg', './assets/showcase/projects/timedune-web-2.jpg', './assets/showcase/projects/timedune-web-3.jpg'],
     summary:
       'Editorial timepiece storefront showcasing curated watches with smooth product browsing and minimalist visual direction.',
     deliverables: ['Storefront UI', 'Product Showcase', 'Responsive Layout', 'Brand Direction'],
@@ -162,7 +160,7 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
     subtitle: 'High-velocity web architectures studio',
     year: '2026',
     category: 'Website · Studio · Glass UI',
-    thumbs: ['./assets/showcase/appiex.jpg', './assets/showcase/ismailai.jpg', './assets/showcase/appiex.jpg'],
+    thumbs: ['./assets/showcase/appiex.jpg', './assets/showcase/projects/appiex-web-2.jpg', './assets/showcase/projects/appiex-web-3.jpg'],
     summary:
       'Official web studio experience featuring frosted capsule navigation, electric accents, and high-velocity conversion layouts.',
     deliverables: ['Landing Architecture', 'Glass Nav UI', 'Motion System', 'Live Deploy'],
@@ -184,7 +182,7 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
     subtitle: 'Voice control & multi-agent admin panel',
     year: '2026',
     category: 'Website · Dashboard · Svelte',
-    thumbs: ['./assets/showcase/ismailai.jpg', './assets/showcase/appiex.jpg', './assets/showcase/ismailai.jpg'],
+    thumbs: ['./assets/showcase/ismailai.jpg', './assets/showcase/projects/ismailai-web-2.jpg', './assets/showcase/projects/ismailai-web-3.jpg'],
     summary:
       'Voice control dashboard and multi-agent admin panel built in Svelte for orchestrating automated workflows cleanly.',
     deliverables: ['Admin Dashboard', 'Voice Control UI', 'Multi-Agent View', 'Svelte App'],
@@ -210,7 +208,7 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
     subtitle: 'Security-hardened AI Agent Skills (SKILL.md)',
     year: '2026',
     category: 'Skills · AI Systems · Open Source',
-    thumbs: [s('04'), h('01'), h('04')],
+    thumbs: ['./assets/showcase/projects/agent-skills-registry.jpg', './assets/showcase/projects/agent-skills-registry-2.jpg', './assets/showcase/projects/agent-skills-registry-3.jpg'],
     summary:
       'Curated & security-hardened AI Agent Skills registry following the SKILL.md standard — strictly separated from application repositories.',
     deliverables: ['SKILL.md Standard', 'Security Hardening', 'Modular Registry', 'Documentation'],
@@ -231,7 +229,7 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
     subtitle: '3D depth-effect Chrome New Tab extension',
     year: '2026',
     category: 'Skills · Chrome Extension · 3D UI',
-    thumbs: [s('07'), h('12'), h('11')],
+    thumbs: ['./assets/showcase/projects/rafsan-tab-extension.jpg', './assets/showcase/projects/rafsan-tab-extension-2.jpg', './assets/showcase/projects/rafsan-tab-extension-3.jpg'],
     summary:
       'Custom 3D depth-effect Chrome New Tab extension with Watch24BD capsule UI, ambient YouTube sound, swaying petals, and AI chat launcher.',
     deliverables: ['Chrome Extension', '3D Depth UI', 'Ambient Modes', 'AI Launcher'],
@@ -256,7 +254,7 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
     subtitle: 'RF protocol decoding & antenna coil inspection',
     year: '2026',
     category: 'Features · NFC / RFID · Python',
-    thumbs: [s('08'), h('09'), h('04')],
+    thumbs: ['./assets/showcase/projects/nfc-card-inspector.jpg', './assets/showcase/projects/nfc-card-inspector-2.jpg', './assets/showcase/projects/nfc-card-inspector-3.jpg'],
     summary:
       'AI Agent Skill for NFC/RFID card identification via RF protocol decoding (UID/ATQA/SAK/ATS/GET_VERSION/NDEF) and backlit antenna coil inspection.',
     deliverables: ['RF Protocol Decoder', 'UID/ATQA/SAK/ATS', 'Coil Inspection', 'Python Tooling'],
@@ -277,7 +275,7 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
     subtitle: 'Zero-hardware P2P & B2B tap-to-pay',
     year: '2026',
     category: 'Features · NFC Payment · SoftPOS',
-    thumbs: [s('05'), w('bloodlink-2'), w('bloodlink-1')],
+    thumbs: ['./assets/showcase/projects/rafsanpay-nfc-feature.jpg', './assets/showcase/projects/rafsanpay-nfc-feature-2.jpg', './assets/showcase/projects/rafsanpay-nfc-feature-3.jpg'],
     summary:
       'Phone-to-phone NFC SoftPOS architecture designed for seamless MFS & telecom payment handshakes without extra merchant hardware.',
     deliverables: ['SoftPOS Architecture', 'Tap-to-Pay Flow', 'MFS Integration', 'Security Spec'],
@@ -298,7 +296,7 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
     subtitle: 'Permanent product media CDN via jsDelivr',
     year: '2026',
     category: 'Features · CDN · Performance',
-    thumbs: [s('10'), h('11'), h('01')],
+    thumbs: ['./assets/showcase/projects/watch24bd-media-cdn.jpg', './assets/showcase/projects/watch24bd-media-cdn-2.jpg', './assets/showcase/projects/watch24bd-media-cdn-3.jpg'],
     summary:
       'Dedicated permanent media asset pipeline for Watch24BD product imagery served globally over jsDelivr CDN for zero-lag storefront loading.',
     deliverables: ['CDN Asset Pipeline', 'jsDelivr Delivery', 'Image Optimization', 'Versioned URLs'],
@@ -314,20 +312,20 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
   },
 
   // =========================================================
-  // GAMES (All 29 games from github.com/001rafsan!)
+  // GAMES (31 RUNO games, their arcade, and Nib Knockout)
   // =========================================================
   {
     slug: 'runo-arcade',
     workCategory: 'game',
-    title: 'RUNO Arcade (29 Games)',
-    subtitle: '25+ web games hub in one site',
+    title: 'RUNO Arcade (31 Games)',
+    subtitle: '31 web games behind one front door',
     year: '2026',
     category: 'Game · Arcade Hub · Web',
-    thumbs: ['./assets/showcase/games/monopoly.jpg', './assets/showcase/games/ludo.jpg', './assets/showcase/games/taash.jpg'],
+    thumbs: ['./assets/showcase/games/runo-arcade.jpg', './assets/showcase/games/runo-arcade-2.jpg', './assets/showcase/games/runo-arcade-3.jpg'],
     summary: 'Central arcade portal uniting the entire RUNO multiplayer board, card, sports, and strategy web game collection.',
-    deliverables: ['Game Portal', '25+ Web Games', 'Online Rooms', 'Responsive Controls'],
+    deliverables: ['Game Portal', '31 Web Games', 'Online Rooms', 'Responsive Controls'],
     metrics: [
-      { label: 'Games', value: '29+' },
+      { label: 'Games', value: '31' },
       { label: 'Platform', value: 'Web' },
       { label: 'Status', value: 'Live' },
     ],
@@ -344,7 +342,7 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
     subtitle: '3D UNO & No Mercy with Three.js + Firebase',
     year: '2026',
     category: 'Game · 3D · Three.js',
-    thumbs: ['./assets/showcase/games/taash.jpg', './assets/showcase/games/ludo.jpg', './assets/showcase/games/cricket.jpg'],
+    thumbs: ['./assets/showcase/games/runo-no-mercy.jpg', './assets/showcase/games/runo-no-mercy-2.jpg', './assets/showcase/games/runo-no-mercy-3.jpg'],
     summary: '3D card game with Three.js, Firebase Auth + Cloud Firestore, multiplayer rooms, and Wild +4 Challenge mechanics.',
     deliverables: ['Three.js 3D Table', 'Firebase Realtime', 'Wild +4 Rules', 'Card Animations'],
     metrics: [
@@ -355,6 +353,7 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
     challenge: 'Bring smooth tactile 3D card play and real-time challenges to the browser.',
     solution: 'Combined Three.js rendering with Cloud Firestore multiplayer room sync.',
     repoUrl: 'https://github.com/001rafsan/runo-no-mercy',
+    liveUrl: 'https://001rafsan.github.io/runo-no-mercy/',
     accentColor: '#9333ea',
   },
   {
@@ -364,7 +363,7 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
     subtitle: '3D pen-flick duel game (Rapier physics)',
     year: '2026',
     category: 'Game · 3D Physics · Android',
-    thumbs: ['./assets/showcase/games/pool-alt.jpg', './assets/showcase/games/pool.jpg', './assets/showcase/games/block.jpg'],
+    thumbs: ['./assets/showcase/games/nib-knockout.jpg', './assets/showcase/games/nib-knockout-2.jpg', './assets/showcase/games/nib-knockout-3.jpg'],
     summary: 'Original 3D pen-flick duel game built with Three.js + Rapier physics engine and packaged with an Android build.',
     deliverables: ['Rapier Physics', 'Three.js 3D', 'Duel Gameplay', 'Android Build'],
     metrics: [
@@ -375,6 +374,7 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
     challenge: 'Recreate crisp real-world desk pen-flick physics on mobile and web.',
     solution: 'Tuned rigid-body collisions in Rapier for snappy, satisfying knockouts.',
     repoUrl: 'https://github.com/001rafsan/nib-knockout',
+    liveUrl: 'https://001rafsan.github.io/nib-knockout/',
     accentColor: '#4c1d95',
   },
   {
@@ -384,7 +384,7 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
     subtitle: '3D chess online with friends',
     year: '2026',
     category: 'Game · 3D Board · Online',
-    thumbs: ['./assets/showcase/games/chess.jpg', './assets/showcase/games/chess-alt.jpg', './assets/showcase/games/monopoly.jpg'],
+    thumbs: ['./assets/showcase/games/runo-chess.jpg', './assets/showcase/games/runo-chess-2.jpg', './assets/showcase/games/runo-chess-3.jpg'],
     summary: 'Interactive 3D chess game built for browser play with friends in online rooms.',
     deliverables: ['3D Board', 'Chess Logic', 'Online Rooms'],
     metrics: [
@@ -405,7 +405,7 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
     subtitle: '3D Ludo online with friends',
     year: '2026',
     category: 'Game · 3D Board · Online',
-    thumbs: ['./assets/showcase/games/ludo.jpg', './assets/showcase/games/monopoly.jpg', './assets/showcase/games/block.jpg'],
+    thumbs: ['./assets/showcase/games/runo-ludo.jpg', './assets/showcase/games/runo-ludo-2.jpg', './assets/showcase/games/runo-ludo-3.jpg'],
     summary: '3D Ludo multiplayer board game playable right in the browser with friends.',
     deliverables: ['3D Dice & Board', 'Online Rooms', 'Touch Controls'],
     metrics: [
@@ -426,7 +426,7 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
     subtitle: '3D Call Bridge card game online',
     year: '2026',
     category: 'Game · 3D Cards · Online',
-    thumbs: ['./assets/showcase/games/taash.jpg', './assets/showcase/games/chess.jpg', './assets/showcase/games/pool.jpg'],
+    thumbs: ['./assets/showcase/games/runo-cards.jpg', './assets/showcase/games/runo-cards-2.jpg', './assets/showcase/games/runo-cards-3.jpg'],
     summary: 'Classic South Asian Call Bridge card game rendered in 3D with online friend rooms.',
     deliverables: ['3D Card Table', 'Bidding Logic', 'Online Play'],
     metrics: [
@@ -441,16 +441,18 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
     accentColor: '#1d4ed8',
   },
   ...([
-    ['runo-city', 'RUNO City (Nilgonj)', 'Story-driven city courier board game', 'https://001rafsan.github.io/runo-city/', '#0f766e'],
+    ['runo-city', 'RUNO City (Nilgonj)', 'Open city courier story in 3D', 'https://001rafsan.github.io/runo-city/', '#0f766e'],
     ['runo-chura', 'RUNO Chura', 'Push-your-luck cliff climbing board game', 'https://001rafsan.github.io/runo-chura/', '#b45309'],
     ['runo-katakuti', 'RUNO Katakuti', 'Tic-tac-toe board game for 2–4 players', 'https://001rafsan.github.io/runo-katakuti/', '#4338ca'],
     ['runo-sholo', 'RUNO Sholo Guti', 'Sixteen-bead classic village board game', 'https://001rafsan.github.io/runo-sholo/', '#7c2d12'],
-    ['runo-cricket', 'RUNO Cricket', 'Bowl, bat and chase board game', 'https://001rafsan.github.io/runo-cricket/', '#15803d'],
+    ['runo-drive', 'RUNO Drive', '24 km mountain drive in 3D, built on Strada (MIT)', 'https://001rafsan.github.io/runo-drive/', '#c2571a'],
+    ['runo-downhill', 'RUNO Downhill', 'First-person urban downhill in 3D', 'https://001rafsan.github.io/runo-downhill/', '#b45309'],
+    ['runo-cricket', 'RUNO Cricket', '3D cricket under stadium lights', 'https://001rafsan.github.io/runo-cricket/', '#15803d'],
     ['runo-jinn', 'RUNO Jinn', 'Guess-the-villager deduction board game', 'https://001rafsan.github.io/runo-jinn/', '#6b21a8'],
-    ['runo-racing', 'RUNO Grand Prix', 'Gear and dice racing board game', 'https://001rafsan.github.io/runo-racing/', '#be123c'],
-    ['runo-dash', 'RUNO Bondour', 'Jungle race board game', 'https://001rafsan.github.io/runo-dash/', '#166534'],
-    ['runo-block', 'RUNO Blockpur', 'Mine, craft and build board game', 'https://001rafsan.github.io/runo-block/', '#0369a1'],
-    ['runo-battle', 'RUNO Battle Zone', 'Last one standing on the RUNO table', 'https://001rafsan.github.io/runo-battle/', '#991b1b'],
+    ['runo-racing', 'RUNO Grand Prix', '3D car racing through seven worlds', 'https://001rafsan.github.io/runo-racing/', '#be123c'],
+    ['runo-dash', 'RUNO Bondour', '3D temple run through the jungle', 'https://001rafsan.github.io/runo-dash/', '#166534'],
+    ['runo-block', 'RUNO Blockpur', '3D block world to mine, build and explore', 'https://001rafsan.github.io/runo-block/', '#0369a1'],
+    ['runo-battle', 'RUNO Battle Zone', '3D battle zone: last one standing', 'https://001rafsan.github.io/runo-battle/', '#991b1b'],
     ['runo-baseball', 'RUNO Baseball', 'Pitch against swing on the RUNO table', 'https://001rafsan.github.io/runo-baseball/', '#1e3a8a'],
     ['runo-volley', 'RUNO Volleyball', 'Hidden calls and dice on the RUNO table', 'https://001rafsan.github.io/runo-volley/', '#c2410c'],
     ['runo-baagdum', 'RUNO Baagdum', 'Drum memory game on the RUNO table', 'https://001rafsan.github.io/runo-baagdum/', '#7e22ce'],
@@ -461,42 +463,13 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
     ['runo-carrom', 'RUNO Carrom', 'Carrom with bots and online rooms', 'https://001rafsan.github.io/runo-carrom/', '#78350f'],
     ['runo-gulti', 'RUNO Gulti', 'Slingshot vs towers of wood, ice & stone', 'https://001rafsan.github.io/runo-gulti/', '#0284c7'],
     ['runo-danob', 'RUNO Danob', 'Catch monsters, beat trainers & win badges', 'https://001rafsan.github.io/runo-danob/', '#6d28d9'],
-    ['runo-football', 'RUNO Football', 'Dice football 1v1 or 2v2 online', 'https://001rafsan.github.io/runo-football/', '#047857'],
+    ['runo-football', 'RUNO Football', 'Flick football, 1v1 or 2v2 online', 'https://001rafsan.github.io/runo-football/', '#047857'],
     ['runo-qwicket', 'RUNO Qwicket', 'Card cricket with hidden delivery vs shot', 'https://001rafsan.github.io/runo-qwicket/', '#0e7490'],
     ['runo-board', 'RUNO Borolok', 'Buy towns, build houses & collect rent', 'https://001rafsan.github.io/runo-board/', '#4f46e5'],
     ['runo-pool', 'RUNO Pool', 'Eight-ball pool for 2 players or 2 pairs', 'https://001rafsan.github.io/runo-pool/', '#14532d'],
     ['runo-unocricket', 'RUNO Cricket Cards', 'Color-or-number cricket card game', 'https://001rafsan.github.io/runo-unocricket/', '#2563eb'],
-  ] as const).map(([slug, title, subtitle, liveUrl, accentColor], idx): GithubShowcaseProject => {
-    const gm = './assets/showcase/games'
-    const bySlug: Record<string, [string, string, string]> = {
-      'runo-city': [`${gm}/monopoly.jpg`, `${gm}/ludo.jpg`, `${gm}/block.jpg`],
-      'runo-chura': [`${gm}/block.jpg`, `${gm}/monopoly.jpg`, `${gm}/ludo.jpg`],
-      'runo-katakuti': [`${gm}/chess-alt.jpg`, `${gm}/ludo.jpg`, `${gm}/chess.jpg`],
-      'runo-sholo': [`${gm}/chess-alt.jpg`, `${gm}/chess.jpg`, `${gm}/ludo.jpg`],
-      'runo-cricket': [`${gm}/cricket.jpg`, `${gm}/ludo.jpg`, `${gm}/taash.jpg`],
-      'runo-jinn': [`${gm}/monopoly.jpg`, `${gm}/taash.jpg`, `${gm}/chess.jpg`],
-      'runo-racing': ['./assets/cta/wall-05.jpg', `${gm}/ludo.jpg`, `${gm}/monopoly.jpg`],
-      'runo-dash': [`${gm}/ludo.jpg`, `${gm}/block.jpg`, `${gm}/monopoly.jpg`],
-      'runo-block': [`${gm}/block.jpg`, `${gm}/monopoly.jpg`, `${gm}/chess.jpg`],
-      'runo-battle': [`${gm}/monopoly.jpg`, `${gm}/pool-alt.jpg`, `${gm}/block.jpg`],
-      'runo-baseball': [`${gm}/cricket.jpg`, `${gm}/pool.jpg`, `${gm}/ludo.jpg`],
-      'runo-volley': [`${gm}/cricket.jpg`, `${gm}/ludo.jpg`, `${gm}/pool-alt.jpg`],
-      'runo-baagdum': [`${gm}/ludo.jpg`, `${gm}/taash.jpg`, `${gm}/block.jpg`],
-      'runo-goyenda': [`${gm}/monopoly.jpg`, `${gm}/chess.jpg`, `${gm}/taash.jpg`],
-      'runo-jomidar': [`${gm}/monopoly.jpg`, `${gm}/block.jpg`, `${gm}/chess-alt.jpg`],
-      'runo-uponibesh': [`${gm}/monopoly.jpg`, `${gm}/chess.jpg`, `${gm}/block.jpg`],
-      'runo-halum': [`${gm}/chess-alt.jpg`, `${gm}/chess.jpg`, `${gm}/monopoly.jpg`],
-      'runo-carrom': [`${gm}/pool-alt.jpg`, `${gm}/pool.jpg`, `${gm}/ludo.jpg`],
-      'runo-gulti': [`${gm}/block.jpg`, `${gm}/pool-alt.jpg`, `${gm}/cricket.jpg`],
-      'runo-danob': [`${gm}/block.jpg`, `${gm}/ludo.jpg`, `${gm}/monopoly.jpg`],
-      'runo-football': [`${gm}/cricket.jpg`, `${gm}/pool-alt.jpg`, `${gm}/ludo.jpg`],
-      'runo-qwicket': [`${gm}/cricket.jpg`, `${gm}/taash.jpg`, `${gm}/ludo.jpg`],
-      'runo-board': [`${gm}/monopoly.jpg`, `${gm}/ludo.jpg`, `${gm}/chess.jpg`],
-      'runo-pool': [`${gm}/pool.jpg`, `${gm}/pool-alt.jpg`, `${gm}/taash.jpg`],
-      'runo-unocricket': [`${gm}/cricket.jpg`, `${gm}/taash.jpg`, `${gm}/ludo.jpg`],
-    }
-    const pools = [`${gm}/ludo.jpg`, `${gm}/taash.jpg`, `${gm}/block.jpg`, `${gm}/cricket.jpg`, `${gm}/chess.jpg`, `${gm}/pool.jpg`, `${gm}/monopoly.jpg`]
-    const [c1, c2, c3] = bySlug[slug] || [pools[idx % pools.length], pools[(idx + 2) % pools.length], pools[(idx + 4) % pools.length]]
+  ] as const).map(([slug, title, subtitle, liveUrl, accentColor]): GithubShowcaseProject => {
+    const own = `./assets/showcase/games/${slug}`
     return {
       slug,
       workCategory: 'game',
@@ -504,11 +477,11 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
       subtitle,
       year: '2026',
       category: 'Game · JavaScript · Online Rooms',
-      thumbs: [c1, c2, c3],
-      summary: `${title} — ${subtitle}. Part of the 29-game RUNO web collection by 001rafsan with online rooms and smooth browser gameplay.`,
+      thumbs: [`${own}.jpg`, `${own}-2.jpg`, `${own}-3.jpg`],
+      summary: `${title} — ${subtitle}. Part of the 31-game RUNO web collection by 001rafsan with online rooms and smooth browser gameplay.`,
       deliverables: ['Browser Game', 'Online Rooms', 'Game Logic'],
       metrics: [
-        { label: 'Collection', value: 'RUNO 29' },
+        { label: 'Collection', value: 'RUNO 31' },
         { label: 'Stack', value: 'JavaScript' },
         { label: 'Play', value: 'Live' },
       ],

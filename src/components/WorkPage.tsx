@@ -172,8 +172,8 @@ export const WorkPage: React.FC<WorkPageProps> = ({
 
         <p className="mt-6 text-[17px] md:text-[18.5px] leading-[1.68] text-[#4f5350] max-w-[640px]">
           {isFr
-            ? 'Vrais projets de github.com/001rafsan : applications mobiles, 29+ jeux web, sites, skills IA et outils NFC.'
-            : 'Real builds from github.com/001rafsan — Watch24BD mobile admin, rboard keyboard, NFC engines, AI skills, websites, and 29+ playable RUNO games.'}
+            ? 'Vrais projets de github.com/001rafsan : applications mobiles, 31 jeux web, sites, skills IA et outils NFC.'
+            : 'Real builds from github.com/001rafsan — Watch24BD mobile admin, rboard keyboard, NFC engines, AI skills, websites, and 31 playable RUNO games.'}
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-5">
