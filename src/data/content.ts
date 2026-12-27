@@ -203,7 +203,7 @@ export interface SiteContent {
 
 export const CONTENT: Record<Locale, SiteContent> = {
   en: {
-    metaTitle: 'From Idea to Launch | Rafsan · Digital Product Studio',
+    metaTitle: 'rafsan01 — Towfiqul Rafsan | Full Stack Developer & Build Studio',
     nav: {
       home: 'Home',
       work: 'Work',
@@ -618,7 +618,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
     },
   },
   fr: {
-    metaTitle: "Studio de produits digitaux, de l'idée au lancement | Rafsan",
+    metaTitle: 'rafsan01 — Towfiqul Rafsan | Développeur Full Stack & Build Studio',
     nav: {
       home: 'Accueil',
       work: 'Projets',

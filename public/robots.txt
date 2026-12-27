@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://001rafsan.github.io/rafsan01/sitemap.xml
