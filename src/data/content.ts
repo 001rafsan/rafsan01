@@ -284,16 +284,16 @@ export const CONTENT: Record<Locale, SiteContent> = {
         {
           slug: 'bloodlink',
           title: 'Skills Repo',
-          subtitle: 'Open-source skills & frontend templates',
-          year: '2025',
+          subtitle: '100 open-source skills for AI agents',
+          year: '2026',
           category: 'Open Source · Frontend · GitHub',
           thumbs: [
-            './assets/showcase/ismailai.jpg',
-            './assets/hero/hero-02.jpg',
-            './assets/hero/hero-04.jpg',
+            './assets/showcase/projects/agent-skills-4.webp',
+            './assets/showcase/projects/agent-skills.webp',
+            './assets/showcase/projects/agent-skills-5.webp',
           ],
           summary:
-            'Curated collection of reusable React components, Tailwind patterns, motion snippets, and developer skills.',
+            'One hundred original skills for AI coding agents, in ten categories, with tested scripts.',
           deliverables: ['Component Library', 'Documentation', 'Starter Kits', 'GitHub Releases'],
           metrics: [
             { label: 'Stack', value: 'React + TS' },

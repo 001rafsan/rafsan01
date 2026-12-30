@@ -1,9 +1,9 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowDownRight, ArrowRight, ExternalLink, Github, Lock } from 'lucide-react'
+import { ArrowDownRight, ArrowRight, ExternalLink, Github } from 'lucide-react'
 import { Locale, ProjectItem, SiteContent } from '../data/content'
 import { ExtendedProject, getProjectMedia } from '../data/projects'
-import { GITHUB_PROJECTS, GithubShowcaseProject } from '../data/githubProjects'
+import { FEATURED_SITES, GITHUB_PROJECTS, GithubShowcaseProject } from '../data/githubProjects'
 import { useHoverPan } from '../lib/useHoverPan'
 import { canBendCards, CardSurface } from './fx/CardSurface'
 import { RollTitle } from './fx/RollTitle'
@@ -11,6 +11,10 @@ import { Scramble } from './fx/Scramble'
 import { SplitReveal } from './fx/SplitReveal'
 import { Warp } from './fx/Warp'
 import { RouteId } from './Navbar'
+import { NewSites } from './NewSites'
+
+// 100 descriptions: loaded only when the Skills tab opens
+const SkillsLibrary = lazy(() => import('./SkillsLibrary'))
 
 export type WorkCategory = 'all' | 'mobile' | 'game' | 'website' | 'skills' | 'features'
 
@@ -118,9 +122,11 @@ export const WorkPage: React.FC<WorkPageProps> = ({
   }, [initialCategory])
 
   const filtered = useMemo(() => {
-    if (activeCategory === 'all') return GITHUB_PROJECTS
-    return GITHUB_PROJECTS.filter((p) => p.workCategory === activeCategory)
+    const grid = GITHUB_PROJECTS.filter((p) => !p.featured)
+    if (activeCategory === 'all') return grid
+    return grid.filter((p) => p.workCategory === activeCategory)
   }, [activeCategory])
+  const showNewSites = FEATURED_SITES.length > 0 && (activeCategory === 'all' || activeCategory === 'website')
 
   const counts = useMemo(() => {
     const map: Record<WorkCategory, number> = {
@@ -139,13 +145,13 @@ export const WorkPage: React.FC<WorkPageProps> = ({
 
   const sectionLabel =
     activeCategory === 'all'
-      ? `ALL PROJECTS · ${filtered.length}`
+      ? `MORE PROJECTS · ${filtered.length}`
       : activeCategory === 'mobile'
       ? `MOBILE APPS · ${filtered.length}`
       : activeCategory === 'game'
       ? `GAMES COLLECTION · ${filtered.length}`
       : activeCategory === 'website'
-      ? `WEBSITES & DASHBOARDS · ${filtered.length}`
+      ? `MORE WEBSITES & DASHBOARDS · ${filtered.length}`
       : activeCategory === 'skills'
       ? `SKILLS & EXTENSIONS · ${filtered.length}`
       : `NFC & FEATURES · ${filtered.length}`
@@ -172,8 +178,8 @@ export const WorkPage: React.FC<WorkPageProps> = ({
 
         <p className="mt-6 text-[17px] md:text-[18.5px] leading-[1.68] text-[#4f5350] max-w-[640px]">
           {isFr
-            ? 'Vrais projets de github.com/001rafsan : applications mobiles, 31 jeux web, sites, skills IA et outils NFC.'
-            : 'Real builds from github.com/001rafsan — Watch24BD mobile admin, rboard keyboard, NFC engines, AI skills, websites, and 31 playable RUNO games.'}
+            ? 'Vrais projets de github.com/001rafsan : applications mobiles, 31 jeux web, sites, 100 skills IA et outils NFC.'
+            : 'Real builds from github.com/001rafsan — Watch24BD mobile admin, rboard keyboard, NFC engines, 100 AI skills, websites, and 31 playable RUNO games.'}
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-5">
@@ -243,6 +249,13 @@ export const WorkPage: React.FC<WorkPageProps> = ({
         </div>
       </header>
 
+      {showNewSites && <NewSites locale={locale} onSelectProject={onSelectProject} />}
+      {activeCategory === 'skills' && (
+        <Suspense fallback={<div className="min-h-[900px]" />}>
+          <SkillsLibrary locale={locale} />
+        </Suspense>
+      )}
+
       {/* Filtered GitHub Projects Grid */}
       <section className="py-10 md:py-14">
         <div className="mb-12">
@@ -263,11 +276,10 @@ export const WorkPage: React.FC<WorkPageProps> = ({
               : 'Built by Towfiqul Rafsan.'}
           </SplitReveal>
           <div className="mt-4 flex items-start gap-2.5 text-[15px] leading-[1.65] text-[#5e5e5e] max-w-[680px]">
-            <Lock className="w-4 h-4 text-[#7c3aed] shrink-0 mt-1" />
+            <Github className="w-4 h-4 text-[#7c3aed] shrink-0 mt-1" aria-hidden="true" />
             <p>
-              <strong className="font-ui font-semibold text-[#000000]">Placeholder previews.</strong>{' '}
-              Every card links directly to its real GitHub repository or live deployment on{' '}
-              <span className="text-[#6d28d9] font-medium">github.com/001rafsan</span>. Custom screenshots can be swapped in anytime.
+              Every card links to its GitHub repository, and to the live site or game where there is one, on{' '}
+              <span className="text-[#6d28d9] font-medium">github.com/001rafsan</span>.
             </p>
           </div>
         </div>

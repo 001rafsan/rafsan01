@@ -7,6 +7,14 @@ export interface GithubShowcaseProject extends ExtendedProject {
   repoUrl: string
   liveUrl?: string
   accentColor: string
+  /** Darker partner of `accentColor` on the project page */
+  deepColor?: string
+  /** Shown in the "New websites" section instead of the grid */
+  featured?: boolean
+  /** public/assets/projects/<slug>.mp4 exists */
+  film?: boolean
+  /** Pictures of the project page, each used once. Without them the page uses `thumbs`. */
+  shots?: { wide: string; phone?: string; tall: [string, string]; last: string }
 }
 
 
@@ -87,6 +95,84 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
   // =========================================================
   // WEBSITE
   // =========================================================
+  {
+    slug: 'mohammadiya-pharmacy',
+    workCategory: 'website',
+    featured: true,
+    film: true,
+    title: 'Mohammadiya',
+    subtitle: 'Online pharmacy for Bangladesh',
+    year: '2026',
+    category: 'Website · Pharmacy · 3D',
+    thumbs: ['./assets/showcase/projects/mohammadiya-pharmacy.webp', './assets/showcase/projects/mohammadiya-pharmacy-2.webp', './assets/showcase/projects/mohammadiya-pharmacy-3.webp'],
+    shots: { wide: './assets/showcase/projects/mohammadiya-pharmacy-2.webp', phone: './assets/showcase/projects/mohammadiya-pharmacy-3.webp', tall: ['./assets/showcase/projects/mohammadiya-pharmacy-4.webp', './assets/showcase/projects/mohammadiya-pharmacy-5.webp'], last: './assets/showcase/projects/mohammadiya-pharmacy-6.webp' },
+    summary:
+      'Design demo of a complete online pharmacy. Shop by body part on a glass 3D organ, search in English, Bangla or Banglish, and turn a medicine pack around before adding it to the cart.',
+    deliverables: ['UI Design', 'Front-end Build', '3D Organs & Packs', 'Banglish Search', 'Checkout Flow'],
+    metrics: [
+      { label: 'Products', value: '217' },
+      { label: 'Shelves', value: '16' },
+      { label: '3D organs', value: '8' },
+    ],
+    challenge: 'Someone who feels ill knows where it hurts, or half a brand name typed in Banglish. The shop has to start from there.',
+    solution: 'Eight glass organs lead to the right shelf, search forgives spelling, and the dose box counts the tablets: 1+0+1 for 7 days is 14. No order or payment leaves the browser.',
+    repoUrl: 'https://github.com/001rafsan/mohammadiya-pharmacy',
+    liveUrl: 'https://001rafsan.github.io/mohammadiya-pharmacy/',
+    accentColor: '#0a3a80',
+    deepColor: '#041a3d',
+  },
+  {
+    slug: 'tepantor-travel',
+    workCategory: 'website',
+    featured: true,
+    film: true,
+    title: 'Tepantor',
+    subtitle: 'Travel agency: flights, hotels, visas',
+    year: '2026',
+    category: 'Website · Travel · 3D',
+    thumbs: ['./assets/showcase/projects/tepantor-travel.webp', './assets/showcase/projects/tepantor-travel-2.webp', './assets/showcase/projects/tepantor-travel-3.webp'],
+    shots: { wide: './assets/showcase/projects/tepantor-travel-2.webp', phone: './assets/showcase/projects/tepantor-travel-3.webp', tall: ['./assets/showcase/projects/tepantor-travel-4.webp', './assets/showcase/projects/tepantor-travel-5.webp'], last: './assets/showcase/projects/tepantor-travel-6.webp' },
+    summary:
+      'Design demo of a travel agency. Search flights from Dhaka, pick a seat, hold a fare for six hours, and see which papers each visa needs.',
+    deliverables: ['UI Design', 'Front-end Build', '3D Plane & Globe', 'Booking Flow', 'Visa Guides'],
+    metrics: [
+      { label: 'Hotels', value: '12' },
+      { label: 'Holiday plans', value: '12' },
+      { label: 'Visa guides', value: '13' },
+    ],
+    challenge: 'A family planning one trip has to deal with flights, a hotel, a visa and a package, and starts over for each of them.',
+    solution: 'One search box with four tabs, one booking flow and one page for all trips. The plane, globe, passport and tickets are 3D models written in code. The fares are samples.',
+    repoUrl: 'https://github.com/001rafsan/tepantor-travel',
+    liveUrl: 'https://001rafsan.github.io/tepantor-travel/',
+    accentColor: '#b84c00',
+    deepColor: '#4a1c02',
+  },
+  {
+    slug: 'mohona-bangladesh',
+    workCategory: 'website',
+    featured: true,
+    film: true,
+    title: 'Mohona',
+    subtitle: 'Guide to Bangladesh in two languages',
+    year: '2026',
+    category: 'Website · Travel Guide · Bilingual',
+    thumbs: ['./assets/showcase/projects/mohona-bangladesh.webp', './assets/showcase/projects/mohona-bangladesh-2.webp', './assets/showcase/projects/mohona-bangladesh-3.webp'],
+    shots: { wide: './assets/showcase/projects/mohona-bangladesh-2.webp', phone: './assets/showcase/projects/mohona-bangladesh-3.webp', tall: ['./assets/showcase/projects/mohona-bangladesh-4.webp', './assets/showcase/projects/mohona-bangladesh-5.webp'], last: './assets/showcase/projects/mohona-bangladesh-6.webp' },
+    summary:
+      'Independent guide to Bangladesh in English and Bangla: 17 places, 16 dishes, six seasons and ready routes, with when to go and how to get there.',
+    deliverables: ['Art Direction', 'UI Design', 'Front-end Build', '3D Map', 'English & Bangla'],
+    metrics: [
+      { label: 'Places', value: '17' },
+      { label: 'Dishes', value: '16' },
+      { label: 'Languages', value: '2' },
+    ],
+    challenge: 'Bangladesh is rivers, seasons and food. A list of top ten sights shows none of that.',
+    solution: 'A 3D map of the delta, a boat that follows the river as you scroll, a turning table of dishes and cards for all six seasons. Every page also exists in Bangla, and every photo names its photographer.',
+    repoUrl: 'https://github.com/001rafsan/mohona-bangladesh',
+    liveUrl: 'https://001rafsan.github.io/mohona-bangladesh/',
+    accentColor: '#0b6b5c',
+    deepColor: '#04302a',
+  },
   {
     slug: 'watch24bd-web',
     workCategory: 'website',
@@ -204,23 +290,25 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
   {
     slug: 'agent-skills-registry',
     workCategory: 'skills',
-    title: 'Agent Skills Registry',
-    subtitle: 'Security-hardened AI Agent Skills (SKILL.md)',
+    title: '100 Agent Skills',
+    subtitle: 'Open-source skills for AI coding agents',
     year: '2026',
-    category: 'Skills · AI Systems · Open Source',
-    thumbs: ['./assets/showcase/projects/agent-skills-registry.jpg', './assets/showcase/projects/agent-skills-registry-2.jpg', './assets/showcase/projects/agent-skills-registry-3.jpg'],
+    category: 'Skills · AI Agents · Open Source',
+    thumbs: ['./assets/showcase/projects/agent-skills.webp', './assets/showcase/projects/agent-skills-2.webp', './assets/showcase/projects/agent-skills-3.webp'],
+    shots: { wide: './assets/showcase/projects/agent-skills-2.webp', phone: './assets/showcase/projects/agent-skills-3.webp', tall: ['./assets/showcase/projects/agent-skills-4.webp', './assets/showcase/projects/agent-skills-5.webp'], last: './assets/showcase/projects/agent-skills-6.webp' },
     summary:
-      'Curated & security-hardened AI Agent Skills registry following the SKILL.md standard — strictly separated from application repositories.',
-    deliverables: ['SKILL.md Standard', 'Security Hardening', 'Modular Registry', 'Documentation'],
+      'One hundred original skills for AI coding agents. Each is a short SKILL.md with a clear trigger, steps that can be checked and the usual traps. Fourteen bring a script that measures instead of guessing.',
+    deliverables: ['100 SKILL.md Files', '14 Scripts', 'Automatic Tests', 'Security Gate'],
     metrics: [
-      { label: 'Standard', value: 'SKILL.md' },
-      { label: 'Focus', value: 'Security' },
-      { label: 'Repo', value: '001rafsan' },
+      { label: 'Skills', value: '100' },
+      { label: 'Categories', value: '10' },
+      { label: 'With scripts', value: '14' },
     ],
-    challenge: 'Keep reusable AI engineering workflows auditable and safe across projects.',
-    solution: 'Organized standalone, security-reviewed skill modules in a dedicated public registry.',
+    challenge: 'An agent follows vague advice vaguely. A skill has to say when it applies, what to do in which order, and how to tell that it worked.',
+    solution: 'Ten categories, from type scales and scroll scenes to payment webhooks and fair dice. The scripts are tested on every push, and a security gate looks for leaked keys and private paths.',
     repoUrl: 'https://github.com/001rafsan/agent-skills',
     accentColor: '#4c1d95',
+    deepColor: '#1a0838',
   },
   {
     slug: 'rafsan-tab-extension',
@@ -493,3 +581,6 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
     }
   }),
 ]
+
+/** Shown in their own section on the Work page and in a row on the home page */
+export const FEATURED_SITES = GITHUB_PROJECTS.filter((p) => p.featured)

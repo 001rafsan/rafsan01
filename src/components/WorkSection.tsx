@@ -1,9 +1,10 @@
 import React from 'react'
 import { ArrowRight } from 'lucide-react'
-import { ProjectItem, SiteContent } from '../data/content'
+import { Locale, ProjectItem, SiteContent } from '../data/content'
 import { SplitReveal } from './fx/SplitReveal'
 import { Warp } from './fx/Warp'
 import { RouteId } from './Navbar'
+import { NewSitesRow } from './NewSites'
 import { WorkCategory } from './WorkPage'
 
 function inferWorkCategory(project: ProjectItem): WorkCategory {
@@ -17,6 +18,7 @@ function inferWorkCategory(project: ProjectItem): WorkCategory {
 
 interface WorkSectionProps {
   content: SiteContent
+  locale: Locale
   onSelectProject: (project: ProjectItem, source?: HTMLElement | null) => void
   onOpenCategory?: (category: WorkCategory) => void
   onNavigate: (route: RouteId, anchor?: string) => void
@@ -25,6 +27,7 @@ interface WorkSectionProps {
 
 export const WorkSection: React.FC<WorkSectionProps> = ({
   content,
+  locale,
   onSelectProject,
   onOpenCategory,
   onNavigate,
@@ -194,6 +197,8 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
           </Warp>
         ))}
       </div>
+
+      <NewSitesRow locale={locale} onSelectProject={onSelectProject} />
     </section>
   )
 }

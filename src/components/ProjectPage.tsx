@@ -62,6 +62,10 @@ export const ProjectPage: React.FC<ProjectPageProps> = ({ project, next, entry, 
   const media = getProjectMedia(project)
   const nextMedia = getProjectMedia(next)
 
+  const { frames } = media
+  const { whole } = frames
+  const wide = whole ? 'pj-wide' : ''
+
   const sectionRef = useRef<HTMLElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
@@ -175,7 +179,9 @@ export const ProjectPage: React.FC<ProjectPageProps> = ({ project, next, entry, 
         if (on) {
           if (l < vw * 0.86) f.el.classList.add('pj-on')
           const c = (l + f.width / 2) / vw - 0.5
-          f.media.style.transform = `translate3d(${(c * -7).toFixed(2)}%,0,0) scale(1.16)`
+          f.media.style.transform = whole
+            ? `translate3d(${(c * -2.4).toFixed(2)}%,0,0) scale(1.03)`
+            : `translate3d(${(c * -7).toFixed(2)}%,0,0) scale(1.16)`
         }
         const lv = on ? level : 0
         if (lv !== f.level) {
@@ -193,9 +199,8 @@ export const ProjectPage: React.FC<ProjectPageProps> = ({ project, next, entry, 
       off()
       ro.disconnect()
     }
-  }, [horizontal, goNext])
+  }, [horizontal, goNext, whole])
 
-  const [g0, g1, g2, g3] = media.gallery
   const cls = `pj ${horizontal ? 'pj-h' : 'pj-v'} ${ready ? 'pj-ready' : ''} pj-from-${entry}`
 
   return (
@@ -256,12 +261,16 @@ export const ProjectPage: React.FC<ProjectPageProps> = ({ project, next, entry, 
             </div>
           </div>
 
-          <Frame className="pj-in pj-first">
-            <LoopVideo src={media.video} poster={g0} title={project.title} />
+          <Frame className={`pj-in pj-first ${wide}`}>
+            {media.video ? (
+              <LoopVideo src={media.video} poster={media.cover} title={project.title} />
+            ) : (
+              <img src={media.cover} alt={`${project.title} cover`} />
+            )}
           </Frame>
 
-          <Frame>
-            <img src={g0} alt={`${project.title} overview`} />
+          <Frame className={wide}>
+            <img src={frames.wide} alt={`${project.title} overview`} />
           </Frame>
 
           <div data-copy className="pj-copy">
@@ -269,9 +278,9 @@ export const ProjectPage: React.FC<ProjectPageProps> = ({ project, next, entry, 
             <p className="pj-statement">{project.challenge}</p>
           </div>
 
-          <div data-frame className="pj-frame pj-full">
+          <div data-frame className={`pj-frame pj-full ${frames.phone ? 'pj-phone' : ''}`}>
             <div data-media className="pj-media">
-              <img src={g1} alt={`${project.title} detail`} />
+              <img src={frames.full} alt={`${project.title} ${frames.phone ? 'on a phone' : 'detail'}`} />
             </div>
           </div>
 
@@ -290,14 +299,11 @@ export const ProjectPage: React.FC<ProjectPageProps> = ({ project, next, entry, 
             )}
           </div>
 
-          <Frame className={g3 ? 'pj-tall' : ''}>
-            <img src={g2} alt={`${project.title} screen`} />
-          </Frame>
-          {g3 && (
-            <Frame className="pj-tall">
-              <img src={g3} alt={`${project.title} mobile`} />
+          {frames.end.map((f, i) => (
+            <Frame key={f.src} className={f.tall ? 'pj-tall' : wide}>
+              <img src={f.src} alt={`${project.title} screen ${i + 1}`} />
             </Frame>
-          )}
+          ))}
 
           {/* Next project */}
           <div className="pj-next-slot">

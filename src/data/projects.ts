@@ -48,20 +48,47 @@ const MEDIA: Record<string, MediaEntry> = {
 
 export interface ProjectMedia extends MediaEntry {
   cover: string
+  /** Empty when the project has no film: the page then opens with a picture */
   video: string
   link: string
+  /** Pictures after the opening frame, in order */
+  frames: {
+    wide: string
+    full: string
+    phone: boolean
+    end: { src: string; tall: boolean }[]
+    /** Screenshots made for these frames: show them whole, with only a little drift */
+    whole: boolean
+  }
 }
 
 export const getProjectMedia = (p: ProjectItem): ProjectMedia => {
   const gh = GITHUB_PROJECTS.find((g) => g.slug === p.slug)
   const m = MEDIA[p.slug] || (gh
-    ? { color: gh.accentColor, deep: '#110726', gallery: [...gh.thumbs] }
+    ? { color: gh.accentColor, deep: gh.deepColor || '#110726', gallery: [...gh.thumbs] }
     : { color: '#6d28d9', deep: '#1e0a45', gallery: [...p.thumbs] })
+  const [g0, g1, g2, g3] = m.gallery
+  const shots = gh?.shots
   return {
     ...m,
-    cover: m.gallery[0],
-    video: `./assets/projects/${p.slug}.mp4`,
+    cover: g0,
+    video: shots && !gh.film ? '' : `./assets/projects/${p.slug}.mp4`,
     link: gh?.liveUrl || gh?.repoUrl || LINKS[p.slug] || FALLBACK_LINK,
+    frames: shots
+      ? {
+          wide: shots.wide,
+          full: shots.phone || g2,
+          phone: !!shots.phone,
+          end: [...shots.tall.map((src) => ({ src, tall: true })), { src: shots.last, tall: false }],
+          whole: true,
+        }
+      : {
+          wide: g0,
+          full: g1,
+          phone: false,
+          end: [{ src: g2, tall: !!g3 }, ...(g3 ? [{ src: g3, tall: true }] : [])],
+          whole: false,
+        },
   }
 }
 

@@ -469,6 +469,7 @@ export default function App() {
             <HeroSection content={content} onNavigate={handleNavigate} />
               <WorkSection
                 content={content}
+                locale={locale}
                 onSelectProject={handleSelectProject}
                 onOpenCategory={handleOpenWorkCategory}
                 onNavigate={handleNavigate}
