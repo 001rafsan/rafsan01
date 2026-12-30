@@ -43,7 +43,7 @@ export interface SitePage {
 const PAGES: SitePage[] = [
   { title: '100 skills in one place', text: 'The whole library, by category', words: 'skills library agent ai list all স্কিল', route: 'work', category: 'skills' },
   { title: 'All projects', text: 'Everything on the Work page', words: 'work projects portfolio all kaj কাজ প্রজেক্ট', route: 'work', category: 'all' },
-  { title: 'Websites', text: 'Shops, travel, pharmacy, dashboards', words: 'website sites web ওয়েবসাইট', route: 'work', category: 'website' },
+  { title: 'Websites', text: 'Shops, travel, shipping, lessons, dashboards', words: 'website sites web ওয়েবসাইট', route: 'work', category: 'website' },
   { title: 'Games', text: '31 RUNO games and Nib Knockout', words: 'game games play khela গেম খেলা', route: 'work', category: 'game' },
   { title: 'Mobile apps', text: 'Admin panel, keyboard, NFC payments', words: 'mobile app apps android phone মোবাইল অ্যাপ', route: 'work', category: 'mobile' },
   { title: 'Services', text: 'What Rafsan can build for you', words: 'services service offer price cost দাম সার্ভিস সেবা', route: 'services' },
@@ -58,6 +58,8 @@ const PROJECT_WORDS: Record<string, string> = {
   'mohammadiya-pharmacy': 'pharmacy farmesi farmacy medicine oshudh osudh ousodh prescription doctor health ফার্মেসি ফার্মেসী ঔষধ ওষুধ মোহাম্মদিয়া',
   'tepantor-travel': 'travel tour flight ticket visa hotel plane biman bhromon তেপান্তর টেপান্তর ভ্রমণ ভিসা টিকিট বিমান',
   'mohona-bangladesh': 'travel tourism tour guide bangladesh bhromon porjoton mohona sundarbans sylhet মোহনা বাংলাদেশ ভ্রমণ পর্যটন',
+  'nongor': 'shipping ship export import cargo freight container port chattogram chittagong jahaj bondor amdani roptani customs truck নোঙর জাহাজ বন্দর আমদানি রপ্তানি চট্টগ্রাম কন্টেইনার',
+  'shuru-academy-diu': 'education course lesson class study cse diu daffodil university student shop pdf notes porashona shikkha শুরু একাডেমি পড়াশোনা শিক্ষা কোর্স ক্লাস নোট',
   'watch24bd-web': 'watch ghori shop store ঘড়ি দোকান',
   'watch24bd-admin': 'watch ghori shop orders stock ঘড়ি',
   'watch24bd-media-cdn': 'images pictures ghori',

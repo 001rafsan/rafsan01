@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowDownRight, ArrowRight, ExternalLink, Github, Search } from 'lucide-react'
 import { Locale, ProjectItem, SiteContent } from '../data/content'
 import { ExtendedProject, getProjectMedia } from '../data/projects'
-import { FEATURED_SITES, GITHUB_PROJECTS, GithubShowcaseProject } from '../data/githubProjects'
+import { GITHUB_PROJECTS, GithubShowcaseProject, GRID_PROJECTS, PANEL_SITES } from '../data/githubProjects'
 import { useHoverPan } from '../lib/useHoverPan'
 import { canBendCards, CardSurface } from './fx/CardSurface'
 import { RollTitle } from './fx/RollTitle'
@@ -46,7 +46,7 @@ const GithubProjectCard: React.FC<{
 }> = ({ project, onSelect, surface }) => {
   const frame = useRef<HTMLDivElement>(null)
   const { image, handlers } = useHoverPan()
-  const cover = project.thumbs[0] || getProjectMedia(project).cover
+  const cover = project.card || project.thumbs[0] || getProjectMedia(project).cover
   const Shell = surface ? 'div' : Warp
 
   return (
@@ -121,11 +121,10 @@ export const WorkPage: React.FC<WorkPageProps> = ({
   const dropSurface = useCallback(() => setSurface(false), [])
 
   const filtered = useMemo(() => {
-    const grid = GITHUB_PROJECTS.filter((p) => !p.featured)
-    if (activeCategory === 'all') return grid
-    return grid.filter((p) => p.workCategory === activeCategory)
+    if (activeCategory === 'all') return GRID_PROJECTS
+    return GRID_PROJECTS.filter((p) => p.workCategory === activeCategory)
   }, [activeCategory])
-  const showNewSites = FEATURED_SITES.length > 0 && (activeCategory === 'all' || activeCategory === 'website')
+  const showNewSites = PANEL_SITES.length > 0 && (activeCategory === 'all' || activeCategory === 'website')
 
   const counts = useMemo(() => {
     const map: Record<WorkCategory, number> = {

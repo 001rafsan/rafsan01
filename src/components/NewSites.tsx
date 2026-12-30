@@ -1,7 +1,7 @@
 import React, { useRef } from 'react'
 import { ArrowRight, ExternalLink, Github } from 'lucide-react'
 import { Locale, ProjectItem } from '../data/content'
-import { FEATURED_SITES, GithubShowcaseProject } from '../data/githubProjects'
+import { FEATURED_SITES, GithubShowcaseProject, PANEL_SITES } from '../data/githubProjects'
 import { useHoverPan } from '../lib/useHoverPan'
 import { SplitReveal } from './fx/SplitReveal'
 import { Warp } from './fx/Warp'
@@ -96,7 +96,7 @@ export const NewSites: React.FC<NewSitesProps> = ({ locale, onSelectProject }) =
     <section id="new-sites" className="pt-10 md:pt-14 pb-4 md:pb-8">
       <div className="mb-10 md:mb-12">
         <p className="font-mono-label text-[12px] tracking-[0.14em] uppercase text-[#6d28d9] mb-3">
-          {isFr ? 'Nouveaux sites' : 'New websites'} · {FEATURED_SITES.length}
+          {isFr ? 'Nouveaux sites' : 'New websites'} · {PANEL_SITES.length}
         </p>
         <SplitReveal
           as="h2"
@@ -111,7 +111,7 @@ export const NewSites: React.FC<NewSitesProps> = ({ locale, onSelectProject }) =
         </p>
       </div>
       <div className="ns-stack">
-        {FEATURED_SITES.map((p, i) => (
+        {PANEL_SITES.map((p, i) => (
           <Panel key={p.slug} project={p} index={i} isFr={isFr} onSelect={onSelectProject} />
         ))}
       </div>
@@ -135,13 +135,13 @@ const SmallCard: React.FC<{ project: GithubShowcaseProject; onSelect: Select }> 
   )
 }
 
-/** Home page: the same three sites in one row under the folders */
+/** Home page: all new sites in a grid under the folders */
 export const NewSitesRow: React.FC<NewSitesProps> = ({ locale, onSelectProject }) => (
   <div className="mt-14 md:mt-16">
     <h3 className="font-display font-medium text-[26px] md:text-[32px] leading-[1.1] tracking-[-0.035em] text-[#000000] mb-6 md:mb-7">
       {locale === 'fr' ? 'Nouveaux sites' : 'New websites'}
     </h3>
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 lg:gap-x-8 gap-y-10">
+    <div className="ns-row">
       {FEATURED_SITES.map((p) => (
         <Warp key={p.slug}>
           <SmallCard project={p} onSelect={onSelectProject} />

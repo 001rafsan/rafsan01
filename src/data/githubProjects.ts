@@ -9,8 +9,10 @@ export interface GithubShowcaseProject extends ExtendedProject {
   accentColor: string
   /** Darker partner of `accentColor` on the project page */
   deepColor?: string
-  /** Shown in the "New websites" section instead of the grid */
+  /** One of the new websites: in the home row and, without `card`, in a panel of its own on the Work page */
   featured?: boolean
+  /** Laptop picture for the Work page grid. A featured site with one sits there, first, instead of in a panel. */
+  card?: string
   /** public/assets/projects/<slug>.mp4 exists */
   film?: boolean
   /** Pictures of the project page, each used once. Without them the page uses `thumbs`. */
@@ -172,6 +174,60 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
     liveUrl: 'https://001rafsan.github.io/mohona-bangladesh/',
     accentColor: '#0b6b5c',
     deepColor: '#04302a',
+  },
+  {
+    slug: 'nongor',
+    workCategory: 'website',
+    featured: true,
+    film: true,
+    title: 'Nongor',
+    subtitle: 'Export and import from Chattogram',
+    year: '2026',
+    category: 'Website · Shipping · 3D',
+    card: './assets/showcase/projects/nongor-card.webp',
+    thumbs: ['./assets/showcase/projects/nongor.webp', './assets/showcase/projects/nongor-2.webp', './assets/showcase/projects/nongor-3.webp'],
+    shots: { wide: './assets/showcase/projects/nongor-2.webp', phone: './assets/showcase/projects/nongor-3.webp', tall: ['./assets/showcase/projects/nongor-4.webp', './assets/showcase/projects/nongor-5.webp'], last: './assets/showcase/projects/nongor-6.webp' },
+    summary:
+      'Design demo of an export and import company in Chattogram. Get a sample price by sea or air, follow a container, and see whether your cartons fit in one box.',
+    deliverables: ['UI Design', 'Front-end Build', '3D Ship, Crane & Truck', 'Price & Box Calculator', 'English & Bangla'],
+    metrics: [
+      { label: 'Ports', value: '12' },
+      { label: 'Services', value: '6' },
+      { label: 'Languages', value: '2' },
+    ],
+    challenge: 'Shipping is full of codes, papers and boxes most people never see. A first-time exporter needs to know three things: how long, how much, and will it fit.',
+    solution: 'One 3D world of sea, container and port moves as you scroll. A calculator stacks your cartons in the box, and a guide lists the papers one by one. The company, prices and shipments are samples.',
+    repoUrl: 'https://github.com/001rafsan/nongor',
+    liveUrl: 'https://001rafsan.github.io/nongor/',
+    accentColor: '#b93708',
+    deepColor: '#0a1f33',
+  },
+  {
+    slug: 'shuru-academy-diu',
+    workCategory: 'website',
+    featured: true,
+    film: true,
+    title: 'Shuru Academy',
+    subtitle: 'Free CSE lessons and student shops',
+    year: '2026',
+    category: 'Website · Education · Shop',
+    card: './assets/showcase/projects/shuru-academy-diu-card.webp',
+    thumbs: ['./assets/showcase/projects/shuru-academy-diu.webp', './assets/showcase/projects/shuru-academy-diu-2.webp', './assets/showcase/projects/shuru-academy-diu-3.webp'],
+    shots: { wide: './assets/showcase/projects/shuru-academy-diu-2.webp', phone: './assets/showcase/projects/shuru-academy-diu-3.webp', tall: ['./assets/showcase/projects/shuru-academy-diu-4.webp', './assets/showcase/projects/shuru-academy-diu-5.webp'], last: './assets/showcase/projects/shuru-academy-diu-6.webp' },
+    summary:
+      'Trial version of a learning site for first-semester CSE students at DIU: short animated lessons with PDF notes, next to a marketplace of student shops.',
+    deliverables: ['UI Design', 'Front-end Build', 'Animated Lessons', 'PDF Notes', 'Student Shops', 'English & Bangla'],
+    metrics: [
+      { label: 'Free lessons', value: '18' },
+      { label: 'Courses', value: '4' },
+      { label: 'Sample shops', value: '8' },
+    ],
+    challenge: 'The first semester brings binary, limits and pH in the same week. Juniors need each topic short, clear and free, without making an account.',
+    solution: 'Every lesson is an animation of about 40 seconds, with steps, a worked example and a PDF to print. Students can also try opening a shop on a 3D stall. Shops, prices and orders are samples, and this is not an official DIU website.',
+    repoUrl: 'https://github.com/001rafsan/shuru-academy-diu',
+    liveUrl: 'https://001rafsan.github.io/shuru-academy-diu/',
+    accentColor: '#0f4aa8',
+    deepColor: '#061f52',
   },
   {
     slug: 'watch24bd-web',
@@ -582,5 +638,11 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
   }),
 ]
 
-/** Shown in their own section on the Work page and in a row on the home page */
+/** The new websites on the home page */
 export const FEATURED_SITES = GITHUB_PROJECTS.filter((p) => p.featured)
+
+/** Work page: sites with a panel of their own */
+export const PANEL_SITES = FEATURED_SITES.filter((p) => !p.card)
+
+/** Work page: everything else, the newest websites first so they stand side by side */
+export const GRID_PROJECTS = [...FEATURED_SITES.filter((p) => p.card), ...GITHUB_PROJECTS.filter((p) => !p.featured)]
