@@ -1,4 +1,5 @@
 import type { RouteId } from '../components/Navbar'
+import type { WorkCategory } from '../components/WorkPage'
 
 /** One page in the browser's back / forward list */
 export interface PageEntry {
@@ -8,6 +9,8 @@ export interface PageEntry {
   slug?: string
   /** Project opened from the home folders (they share slugs with the Work page list) */
   home?: boolean
+  /** Work page opened on one tab: the address #/skills */
+  category?: WorkCategory
 }
 
 const ROUTES: RouteId[] = ['home', 'work', 'services', 'about', 'contact']
@@ -28,6 +31,7 @@ const parseHash = (): Omit<PageEntry, 'i'> | null => {
   const [, name, slug] = hash.match(/^#\/([^/]*)\/?(.*)$/) || []
   if (name === 'project' && slug) return { route: 'case', slug: decodeURIComponent(slug) }
   if (name === '') return { route: 'home' }
+  if (name === 'skills') return { route: 'work', category: 'skills' }
   return ROUTES.includes(name as RouteId) ? { route: name as RouteId } : null
 }
 

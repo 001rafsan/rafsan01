@@ -1,34 +1,15 @@
 import React, { useMemo, useState } from 'react'
 import { ArrowUpRight, Check, Copy, Search, X } from 'lucide-react'
 import { Locale } from '../data/content'
-import library from '../data/skills.json'
+import { searchSkills, SKILL_CATEGORIES as CATEGORIES, SKILLS as ALL, skillText, skillUrl } from '../lib/search'
 import { SplitReveal } from './fx/SplitReveal'
 
 /**
- * The 100 skills of github.com/001rafsan/agent-skills, by category and searchable.
+ * The 100 skills of github.com/001rafsan/agent-skills, by category and searchable (src/lib/search.ts).
  * The list is the repository's own skills.json: after changing skills there, copy that file
  * to src/data/skills.json.
  */
-interface Skill {
-  name: string
-  title: string
-  description: string
-  scripts?: string[]
-}
-interface Category {
-  id: string
-  name: string
-  about: string
-  skills: Skill[]
-}
-
-const CATEGORIES = library.categories as Category[]
-const ALL = CATEGORIES.flatMap((c) => c.skills)
-const REPO = 'https://github.com/001rafsan/agent-skills'
 const COMMAND = 'npx skills add 001rafsan/agent-skills'
-
-/** What it does; the "Use when ..." half is written for the AI agent and stays in the repository */
-const short = (s: Skill) => s.description.split(/ Use (?:when|before|after|while|for|on|at|it) /)[0]
 
 export const SkillsLibrary: React.FC<{ locale: Locale }> = ({ locale }) => {
   const isFr = locale === 'fr'
@@ -36,15 +17,9 @@ export const SkillsLibrary: React.FC<{ locale: Locale }> = ({ locale }) => {
   const [query, setQuery] = useState('')
   const [copied, setCopied] = useState(false)
 
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean)
+  const typed = query.trim()
   const category = CATEGORIES.find((c) => c.id === open) || CATEGORIES[0]
-  const shown = useMemo(() => {
-    if (!words.length) return category.skills
-    return ALL.filter((s) => {
-      const text = `${s.name} ${s.title} ${s.description}`.toLowerCase()
-      return words.every((w) => text.includes(w))
-    })
-  }, [category, words.join(' ')])
+  const shown = useMemo(() => (typed ? searchSkills(typed) : category.skills), [category, typed])
 
   const copy = () => {
     navigator.clipboard?.writeText(COMMAND).then(
@@ -67,12 +42,12 @@ export const SkillsLibrary: React.FC<{ locale: Locale }> = ({ locale }) => {
             as="h2"
             className="font-display font-medium text-[36px] md:text-[50px] leading-[1.04] tracking-[-0.035em] text-[#000000]"
           >
-            {isFr ? '100 skills pour agents IA.' : '100 skills for AI agents.'}
+            {isFr ? '100 skills, au même endroit.' : '100 skills, now in one place.'}
           </SplitReveal>
           <p className="mt-4 text-[15px] leading-[1.65] text-[#4f5350] max-w-[560px]">
             {isFr
-              ? 'Des modes d’emploi courts que Claude Code et d’autres agents suivent pas à pas : interface, 3D, sécurité, jeux, bangla. Licence MIT.'
-              : 'Short working instructions that Claude Code and other agents follow step by step: interface, 3D, security, games, Bangla. MIT licence.'}
+              ? 'Tous mes skills pour agents IA dans une seule bibliothèque. Claude Code et d’autres agents les suivent pas à pas : interface, 3D, sécurité, jeux, bangla. Licence MIT.'
+              : 'Every skill I wrote for AI agents, in a single library. Claude Code and other agents follow them step by step: interface, 3D, security, games, Bangla. MIT licence.'}
           </p>
         </div>
         <div className="lg:col-span-5 flex flex-col gap-3">
@@ -108,7 +83,7 @@ export const SkillsLibrary: React.FC<{ locale: Locale }> = ({ locale }) => {
               <button
                 key={c.id}
                 type="button"
-                aria-pressed={!words.length && c.id === category.id}
+                aria-pressed={!typed && c.id === category.id}
                 onClick={() => {
                   setQuery('')
                   setOpen(c.id)
@@ -123,7 +98,7 @@ export const SkillsLibrary: React.FC<{ locale: Locale }> = ({ locale }) => {
 
         <div className="lg:col-span-8">
           <p className="sk-about" aria-live="polite">
-            {words.length
+            {typed
               ? shown.length
                 ? `${shown.length} ${isFr ? 'sur' : 'of'} ${ALL.length}`
                 : isFr
@@ -134,12 +109,12 @@ export const SkillsLibrary: React.FC<{ locale: Locale }> = ({ locale }) => {
           <ul className="sk-list">
             {shown.map((s) => (
               <li key={s.name}>
-                <a href={`${REPO}/blob/main/skills/${s.name}/SKILL.md`} target="_blank" rel="noreferrer">
+                <a href={skillUrl(s)} target="_blank" rel="noreferrer">
                   <span className="sk-name">
                     {s.title}
                     {s.scripts && <span className="sk-script">{isFr ? 'avec script' : 'with script'}</span>}
                   </span>
-                  <span className="sk-text">{short(s)}</span>
+                  <span className="sk-text">{skillText(s)}</span>
                   <ArrowUpRight className="sk-arrow" aria-hidden="true" />
                 </a>
               </li>

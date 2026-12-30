@@ -1,6 +1,6 @@
-import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import React, { lazy, Suspense, useCallback, useMemo, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowDownRight, ArrowRight, ExternalLink, Github } from 'lucide-react'
+import { ArrowDownRight, ArrowRight, ExternalLink, Github, Search } from 'lucide-react'
 import { Locale, ProjectItem, SiteContent } from '../data/content'
 import { ExtendedProject, getProjectMedia } from '../data/projects'
 import { FEATURED_SITES, GITHUB_PROJECTS, GithubShowcaseProject } from '../data/githubProjects'
@@ -30,7 +30,9 @@ export const WORK_CATEGORIES: { id: WorkCategory; label: string }[] = [
 interface WorkPageProps {
   content: SiteContent
   locale: Locale
-  initialCategory?: WorkCategory
+  category: WorkCategory
+  onCategory: (category: WorkCategory) => void
+  onSearch: () => void
   revealReady?: boolean
   onSelectProject: (project: ProjectItem, source?: HTMLElement | null) => void
   onNavigate: (route: RouteId, anchor?: string) => void
@@ -106,20 +108,17 @@ const GithubProjectCard: React.FC<{
 export const WorkPage: React.FC<WorkPageProps> = ({
   content,
   locale,
-  initialCategory = 'all',
+  category: activeCategory,
+  onCategory: setActiveCategory,
+  onSearch,
   revealReady = true,
   onSelectProject,
   onNavigate,
 }) => {
   const isFr = locale === 'fr'
-  const [activeCategory, setActiveCategory] = useState<WorkCategory>(initialCategory)
   const page = useRef<HTMLDivElement>(null)
   const [surface, setSurface] = useState(canBendCards)
   const dropSurface = useCallback(() => setSurface(false), [])
-
-  useEffect(() => {
-    setActiveCategory(initialCategory)
-  }, [initialCategory])
 
   const filtered = useMemo(() => {
     const grid = GITHUB_PROJECTS.filter((p) => !p.featured)
@@ -140,6 +139,8 @@ export const WorkPage: React.FC<WorkPageProps> = ({
     for (const p of GITHUB_PROJECTS) {
       map[p.workCategory]++
     }
+    // The tab opens the library of 100 skills, so that is the number to show
+    map.skills = 100
     return map
   }, [])
 
@@ -207,10 +208,20 @@ export const WorkPage: React.FC<WorkPageProps> = ({
           </a>
         </div>
 
+        <button type="button" onClick={onSearch} className="wk-search" aria-haspopup="dialog">
+          <Search className="w-5 h-5 shrink-0" aria-hidden="true" />
+          <span>
+            {isFr
+              ? `Rechercher dans ${GITHUB_PROJECTS.length} projets et 100 skills`
+              : `Search ${GITHUB_PROJECTS.length} projects and 100 skills`}
+          </span>
+          <kbd aria-hidden="true">/</kbd>
+        </button>
+
         {/* 5 Animated Category Filter Tabs + All */}
         <div
           id="work-categories"
-          className="mt-10 pt-6 border-t border-[#e1e3e1] flex flex-wrap items-center gap-2.5 sm:gap-3"
+          className="mt-8 pt-6 scroll-mt-[72px] border-t border-[#e1e3e1] flex flex-wrap items-center gap-2.5 sm:gap-3"
           role="tablist"
           aria-label="Filter projects by category"
         >
@@ -250,6 +261,42 @@ export const WorkPage: React.FC<WorkPageProps> = ({
       </header>
 
       {showNewSites && <NewSites locale={locale} onSelectProject={onSelectProject} />}
+      {activeCategory === 'all' && (
+        <section className="wk-one-place" aria-label={isFr ? 'Bibliothèque de skills' : 'Skills library'}>
+          <div>
+            <SplitReveal
+              as="h2"
+              className="font-display font-medium text-[36px] md:text-[50px] leading-[1.04] tracking-[-0.035em] text-[#000000]"
+            >
+              {isFr ? '100 skills, au même endroit.' : '100 skills, now in one place.'}
+            </SplitReveal>
+          </div>
+          <div>
+            <p>
+              {isFr
+                ? 'Interface, 3D, sécurité, jeux, bangla : tous mes skills pour agents IA sont réunis dans une seule bibliothèque. Tapez un mot-clé pour trouver le bon.'
+                : 'Interface, 3D, security, games, Bangla: all my skills for AI agents now sit in one library. Type a keyword to find the right one.'}
+            </p>
+            <div>
+              <button type="button" className="wk-find" onClick={onSearch}>
+                <Search className="w-4 h-4" aria-hidden="true" />
+                {isFr ? 'Rechercher' : 'Search the skills'}
+              </button>
+              <button
+                type="button"
+                className="wk-see"
+                onClick={() => {
+                  setActiveCategory('skills')
+                  requestAnimationFrame(() => onNavigate('work', 'work-categories'))
+                }}
+              >
+                {isFr ? 'Voir les 100' : 'See all 100'}
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </section>
+      )}
       {activeCategory === 'skills' && (
         <Suspense fallback={<div className="min-h-[900px]" />}>
           <SkillsLibrary locale={locale} />

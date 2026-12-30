@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react'
-import { ArrowLeft, Menu, X } from 'lucide-react'
+import { ArrowLeft, Menu, Search, X } from 'lucide-react'
 import { Locale, SiteContent } from '../data/content'
 import { onScrollFrame } from '../lib/scroll'
 
@@ -15,6 +15,9 @@ interface NavbarProps {
   /** Shows a Back pill (every page except home) */
   backLabel?: string
   onBack?: () => void
+  onSearch: () => void
+  /** Fetches the search window before it is needed */
+  onSearchHint: () => void
 }
 
 /**
@@ -32,6 +35,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   hideInFooter,
   backLabel,
   onBack,
+  onSearch,
+  onSearchHint,
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false)
   const progressRef = useRef<HTMLDivElement>(null)
@@ -200,25 +205,44 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Right Group: GitHub Link CTA with bouncy droplet animation */}
           <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false)
+                onSearch()
+              }}
+              onPointerEnter={onSearchHint}
+              onFocus={onSearchHint}
+              aria-label={locale === 'fr' ? 'Rechercher' : 'Search'}
+              aria-keyshortcuts="/ Control+K"
+              title={locale === 'fr' ? 'Rechercher ( / )' : 'Search ( / )'}
+              className={`nav-search cursor-pointer transition-colors duration-300 ${
+                overDark ? 'appiex-glass-capsule-dark text-white' : 'appiex-glass-capsule-light text-[#000000]'
+              }`}
+            >
+              <Search className="w-4 h-4 stroke-[2.2]" aria-hidden="true" />
+              <span className="hidden xl:inline">{locale === 'fr' ? 'Rechercher' : 'Search'}</span>
+            </button>
             {backLabel && (
               <button
                 onClick={() => {
                   setMobileOpen(false)
                   onBack?.()
                 }}
-                className={`pointer-events-auto h-[38px] px-4 rounded-full transition-colors duration-300 ${
+                aria-label={backLabel}
+                className={`pointer-events-auto h-[38px] px-3 sm:px-4 rounded-full transition-colors duration-300 ${
                   overDark ? 'bg-white text-black' : 'bg-black text-white'
                 } inline-flex items-center gap-2 text-[13px] font-semibold cursor-pointer whitespace-nowrap group`}
               >
                 <ArrowLeft className="w-4 h-4 transition-transform duration-300 group-hover:-translate-x-1" />
-                {backLabel}
+                <span className="max-[379px]:hidden">{backLabel}</span>
               </button>
             )}
             <a
               href="https://github.com/001rafsan"
               target="_blank"
               rel="noreferrer"
-              className={`pointer-events-auto appiex-cta-btn h-[38px] px-5 rounded-full items-center ${backLabel ? 'hidden sm:inline-flex' : 'inline-flex'} text-[13px] font-semibold cursor-pointer whitespace-nowrap`}
+              className={`pointer-events-auto appiex-cta-btn h-[38px] px-4 sm:px-5 rounded-full items-center ${backLabel ? 'hidden sm:inline-flex' : 'inline-flex max-[379px]:hidden'} text-[13px] font-semibold cursor-pointer whitespace-nowrap`}
             >
               GitHub
             </a>
@@ -229,6 +253,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 overDark ? 'text-white' : 'text-[#000000]'
               }`}
               aria-expanded={mobileOpen}
+              aria-label="Menu"
             >
               {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>

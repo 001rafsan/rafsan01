@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
+import React, { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import Lenis from 'lenis'
 import { CONTENT, Locale, ProjectItem } from './data/content'
 import { FolderClipDefs } from './components/BrandMark'
@@ -24,6 +24,7 @@ import { Preloader } from './components/Preloader'
 import { findProject, getNextProject, getProjectMedia } from './data/projects'
 import { playProjectSlide, playProjectZoom, playProjectZoomBack } from './lib/projectZoom'
 import { jumpTo, setLenis } from './lib/scroll'
+import type { SitePage } from './lib/search'
 import {
   loadScrolls,
   PageEntry,
@@ -33,6 +34,10 @@ import {
   samePage,
   saveScrolls,
 } from './lib/history'
+
+// Search window and its word lists: loaded when the visitor reaches for them
+const loadSearch = () => import('./components/SiteSearch')
+const SiteSearch = lazy(loadSearch)
 
 // OVRA easeInOutCubic curve for calm 1.6s section glides
 const easeInOutCubic = (t: number) =>
@@ -70,9 +75,10 @@ export default function App() {
   const [first] = useState(readFirstPage)
   const [locale, setLocale] = useState<Locale>('en')
   const [route, setRoute] = useState<RouteId>(first.entry.route)
-  const [workCategory, setWorkCategory] = useState<WorkCategory>('all')
+  const [workCategory, setWorkCategory] = useState<WorkCategory>(first.entry.category || 'all')
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(first.project)
   const [hideNavInFooter, setHideNavInFooter] = useState(false)
+  const [searching, setSearching] = useState(false)
   const footerRef = useRef<HTMLElement | null>(null)
   const lenisRef = useRef<Lenis | null>(null)
   const lastStepRef = useRef(0)
@@ -308,6 +314,8 @@ export default function App() {
     if (busyRef.current) return // settle() looks again when the running animation ends
     const current = entryRef.current
     const target = readEntry(current)
+    // An address like #/skills names its tab; on the way back the tab stays as it was left
+    if (target.category && scrollsRef.current[target.i] === undefined) setWorkCategory(target.category)
     if (target.i === current.i && samePage(target, current)) return
     if (samePage(target, current)) {
       // Same page, other position (in-page anchor)
@@ -335,6 +343,11 @@ export default function App() {
     let id = 0
     if (nav && nav.type !== 'navigate' && r !== 'case' && scrollsRef.current[i])
       id = requestAnimationFrame(() => jumpTo(scrollsRef.current[i]))
+    else if (entryRef.current.category)
+      id = requestAnimationFrame(() => {
+        const tabs = document.getElementById('work-categories')
+        if (tabs) jumpTo(tabs.getBoundingClientRect().top + window.scrollY - 72)
+      })
     const onHide = () => {
       scrollsRef.current[entryRef.current.i] = window.scrollY
       saveScrolls(scrollsRef.current)
@@ -345,6 +358,36 @@ export default function App() {
       window.removeEventListener('pagehide', onHide)
     }
   }, [])
+
+  const hintSearch = useCallback(() => {
+    loadSearch().catch(() => {})
+  }, [])
+  /** A page left open during an update asks for a file that is gone: a reload brings the new one */
+  const openSearch = useCallback(() => {
+    loadSearch().then(
+      () => setSearching(true),
+      () => window.location.reload()
+    )
+  }, [])
+
+  // "/" or Ctrl K opens the search from anywhere, unless the visitor is typing
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement
+      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(el?.tagName) || el?.isContentEditable
+      const combo = (e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'k'
+      if (!combo && (typing || e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey)) return
+      e.preventDefault()
+      openSearch()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [openSearch])
+
+  const openPage = (page: SitePage) => {
+    if (page.category && page.category !== 'all') handleOpenWorkCategory(page.category)
+    else handleNavigate(page.route, page.anchor)
+  }
 
   const handleBack = () => {
     if (transitioning || busyRef.current) return
@@ -461,7 +504,20 @@ export default function App() {
         hideInFooter={hideNavInFooter && route !== 'case'}
         backLabel={route === 'home' ? undefined : locale === 'fr' ? 'Retour' : 'Back'}
         onBack={handleBack}
+        onSearch={openSearch}
+        onSearchHint={hintSearch}
       />
+
+      {searching && (
+        <Suspense fallback={null}>
+          <SiteSearch
+            locale={locale}
+            onClose={() => setSearching(false)}
+            onSelectProject={handleSelectProject}
+            onOpenPage={openPage}
+          />
+        </Suspense>
+      )}
 
       <main id="main" className={`main-sheet ${route === 'case' ? 'main-sheet-flat' : ''}`}>
         {route === 'home' && (
@@ -489,7 +545,9 @@ export default function App() {
             <WorkPage
               content={content}
               locale={locale}
-              initialCategory={workCategory}
+              category={workCategory}
+              onCategory={setWorkCategory}
+              onSearch={openSearch}
               revealReady={!transitioning}
               onSelectProject={handleSelectProject}
               onNavigate={handleNavigate}

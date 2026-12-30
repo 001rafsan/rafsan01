@@ -284,7 +284,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
         {
           slug: 'bloodlink',
           title: 'Skills Repo',
-          subtitle: '100 open-source skills for AI agents',
+          subtitle: '100 skills, now in one place',
           year: '2026',
           category: 'Open Source · Frontend · GitHub',
           thumbs: [

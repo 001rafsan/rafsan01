@@ -291,13 +291,13 @@ export const GITHUB_PROJECTS: GithubShowcaseProject[] = [
     slug: 'agent-skills-registry',
     workCategory: 'skills',
     title: '100 Agent Skills',
-    subtitle: 'Open-source skills for AI coding agents',
+    subtitle: '100 skills, now in one place',
     year: '2026',
     category: 'Skills · AI Agents · Open Source',
     thumbs: ['./assets/showcase/projects/agent-skills.webp', './assets/showcase/projects/agent-skills-2.webp', './assets/showcase/projects/agent-skills-3.webp'],
     shots: { wide: './assets/showcase/projects/agent-skills-2.webp', phone: './assets/showcase/projects/agent-skills-3.webp', tall: ['./assets/showcase/projects/agent-skills-4.webp', './assets/showcase/projects/agent-skills-5.webp'], last: './assets/showcase/projects/agent-skills-6.webp' },
     summary:
-      'One hundred original skills for AI coding agents. Each is a short SKILL.md with a clear trigger, steps that can be checked and the usual traps. Fourteen bring a script that measures instead of guessing.',
+      'One hundred original skills for AI coding agents, now in one place. Each is a short SKILL.md with a clear trigger, steps that can be checked and the usual traps. Fourteen bring a script that measures instead of guessing.',
     deliverables: ['100 SKILL.md Files', '14 Scripts', 'Automatic Tests', 'Security Gate'],
     metrics: [
       { label: 'Skills', value: '100' },

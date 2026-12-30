@@ -72,7 +72,7 @@ export const getProjectMedia = (p: ProjectItem): ProjectMedia => {
   return {
     ...m,
     cover: g0,
-    video: shots && !gh.film ? '' : `./assets/projects/${p.slug}.mp4`,
+    video: gh && !gh.film ? '' : `./assets/projects/${p.slug}.mp4`,
     link: gh?.liveUrl || gh?.repoUrl || LINKS[p.slug] || FALLBACK_LINK,
     frames: shots
       ? {
@@ -82,6 +82,9 @@ export const getProjectMedia = (p: ProjectItem): ProjectMedia => {
           end: [...shots.tall.map((src) => ({ src, tall: true })), { src: shots.last, tall: false }],
           whole: true,
         }
+      : gh
+      ? // Three pictures of its own: each is shown once
+        { wide: g1, full: g2, phone: false, end: [], whole: false }
       : {
           wide: g0,
           full: g1,
